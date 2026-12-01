@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWor
     <section className="relative w-full border-b border-[#1A1A1A] bg-[#F9F9F7] overflow-hidden">
       {/* Centered Large Bold Title Section */}
       <div id="book-an-edit" className="scroll-mt-20 max-w-[1720px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10 text-center border-b border-[#1A1A1A]/10">
-        <h1 className="text-[clamp(2rem,6.1vw,6rem)] text-balance font-medium tracking-tight uppercase text-[#1A1A1A] leading-[0.95]">
+        <h1 className="text-[clamp(2rem,6.1vw,6rem)] text-balance font-medium lining-nums tracking-tight uppercase text-[#1A1A1A] leading-[0.95]">
           <span className="sr-only">Artem Sambura — DELTA FILM: </span>
           Directing, Editing, VFX, 3D
         </h1>
