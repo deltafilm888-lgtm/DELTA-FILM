@@ -13,9 +13,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWor
     <section className="relative w-full border-b border-[#1A1A1A] bg-[#F9F9F7] overflow-hidden">
       {/* Centered Large Bold Title Section */}
       <div id="book-an-edit" className="scroll-mt-20 max-w-[1720px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10 text-center border-b border-[#1A1A1A]/10">
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-tight uppercase text-[#1A1A1A] leading-[0.95]">
+        <h1 className="text-[clamp(2rem,6.1vw,6rem)] text-balance font-medium tracking-tight uppercase text-[#1A1A1A] leading-[0.95]">
           <span className="sr-only">Artem Sambura — DELTA FILM: </span>
-          DIRECTOR / PRODUCER
+          Directing, Editing, VFX, 3D
         </h1>
         <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.25em] text-[#666666] mt-4 font-mono-spec">
           MUSIC VIDEOS · COMMERCIALS · ENTERTAINMENT
@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWor
 
             {/* Clean minimalist caption */}
             <div className="flex items-center justify-end text-[11px] tracking-wider uppercase text-[#888888] font-mono-spec">
-              <span>CREATIVE DIRECTOR & PRODUCER</span>
+              <span>AVAILABLE FOR FREELANCE WORK</span>
             </div>
           </div>
 
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWor
               
               <div className="space-y-4">
                 <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#444444]">
-                  I’m Artem Sambura, director and editor at DELTA FILM. I cut music videos and brand films, handle the grade and sound design, and deliver social versions from the same footage. My work includes campaigns for MTS and Sberbank.
+                  I’m Artem Sambura, a freelance director and editor working across VFX and 3D. I cut music videos and brand films, handle the grade and sound design, and deliver social versions from the same footage. My work includes campaigns for MTS and Sberbank.
                 </p>
               </div>
 
