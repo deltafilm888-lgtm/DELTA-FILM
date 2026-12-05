@@ -4,6 +4,8 @@ import { ChevronDown } from 'lucide-react';
 const reelUrl = 'https://www.instagram.com/reel/DgNcBoGyQkC/';
 const videoUrl = '/short-form/dnd-active-reel.mp4';
 const posterUrl = '/short-form/dnd-active-poster.jpg';
+const animationTitle = 'AI Animation with AI Voiceover';
+const animationVimeoUrl = 'https://vimeo.com/1252889217';
 const frameClass = 'mx-auto block aspect-[9/16] h-auto w-full max-w-[360px] bg-[#1A1A1A]';
 
 export function ShortForm() {
@@ -14,7 +16,7 @@ export function ShortForm() {
       <details
         open
         onToggle={({ currentTarget }) => {
-          if (!currentTarget.open) currentTarget.querySelector('video')?.pause();
+          if (!currentTarget.open) currentTarget.querySelectorAll('video').forEach((video) => video.pause());
         }}
         className="group mx-auto max-w-[1720px] px-4 sm:px-8"
       >
@@ -58,6 +60,28 @@ export function ShortForm() {
               className={frameClass}
             />
           )}
+        </div>
+        <div id="ai-animation" className="grid scroll-mt-20 items-center gap-6 border-t border-[#1A1A1A]/10 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8">
+          <div className="sm:justify-self-center">
+            <h2 className="font-project-title text-2xl font-bold tracking-tight sm:text-4xl">{animationTitle}</h2>
+            <p className="mt-2 max-w-sm text-base leading-relaxed text-[#555555]">
+              A 26-second comic-style short with animated characters, AI voiceover and on-screen dialogue.
+            </p>
+            <a href={animationVimeoUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-[#555555] underline underline-offset-4">
+              Watch on Vimeo
+            </a>
+          </div>
+          <video
+            src="/short-form/ai-animation.mp4"
+            poster="/short-form/ai-animation-poster.webp"
+            aria-label={animationTitle}
+            width={360}
+            height={640}
+            controls
+            playsInline
+            preload="none"
+            className={frameClass}
+          />
         </div>
       </details>
     </section>
