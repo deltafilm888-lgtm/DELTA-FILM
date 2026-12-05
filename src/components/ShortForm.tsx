@@ -6,10 +6,10 @@ const videoUrl = '/short-form/dnd-active-reel.mp4';
 const posterUrl = '/short-form/dnd-active-poster.jpg';
 const animationTitle = 'AI Animation with AI Voiceover';
 const animationVimeoUrl = 'https://vimeo.com/1252889217';
-const cardClass = 'mx-auto flex w-full max-w-[280px] flex-col gap-3';
+const cardClass = 'mx-auto flex w-full max-w-[360px] flex-col gap-3 md:grid md:max-w-none md:grid-cols-[10rem_minmax(0,1fr)] md:items-start md:gap-4 lg:grid-cols-[11.5rem_minmax(0,1fr)] lg:gap-5';
 const titleClass = 'font-project-title text-xl font-bold leading-tight tracking-tight sm:text-2xl';
 const linkClass = 'mt-1 inline-block text-sm text-[#555555] underline underline-offset-4';
-const frameClass = 'block aspect-[9/16] h-auto w-full bg-[#1A1A1A] md:max-w-[240px]';
+const frameClass = 'block aspect-[9/16] h-auto w-full bg-[#1A1A1A] md:order-first';
 
 export function ShortForm() {
   const [playbackFailed, setPlaybackFailed] = useState(false);
@@ -28,9 +28,9 @@ export function ShortForm() {
           <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
         </summary>
         <div className="border-t border-[#1A1A1A]/10 py-6">
-          <div className="mx-auto grid max-w-[620px] gap-8 md:grid-cols-2 md:gap-10">
+          <div className="mx-auto grid max-w-[1040px] gap-8 md:grid-cols-2 md:gap-6 lg:gap-8">
             <article className={cardClass}>
-              <div className="grow">
+              <div>
                 <h2 className={titleClass}>DND Active</h2>
                 <p className="mt-2 text-sm font-semibold">1M views in 17 hours</p>
                 <p className="mt-1 text-sm leading-snug text-[#555555]">
@@ -67,7 +67,7 @@ export function ShortForm() {
               )}
             </article>
             <article id="ai-animation" className={`scroll-mt-20 border-t border-[#1A1A1A]/10 pt-8 md:border-t-0 md:pt-0 ${cardClass}`}>
-              <div className="grow">
+              <div>
                 <h2 className={titleClass}>{animationTitle}</h2>
                 <p className="mt-2 text-sm leading-snug text-[#555555]">
                   A 26-second comic-style short with animated characters, AI voiceover and on-screen dialogue.
