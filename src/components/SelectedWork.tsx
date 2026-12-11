@@ -17,7 +17,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
     : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="selected-work" className="w-full bg-[#F9F9F7] py-12 sm:py-20 border-b border-[#1A1A1A]">
+    <section id="selected-work" className="w-full bg-[#F9F9F7] py-12 sm:py-20 lg:pt-8 border-b border-[#1A1A1A]">
       <div className="max-w-[1720px] mx-auto px-4 sm:px-8">
         
         {/* Section Header */}

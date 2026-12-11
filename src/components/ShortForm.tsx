@@ -34,7 +34,7 @@ export function ShortForm() {
   }
 
   return (
-    <section id="short-form" aria-label="Short form" className="w-full scroll-mt-20 border-b border-[#1A1A1A] bg-[#F9F9F7] text-[#1A1A1A]">
+    <section id="short-form" aria-label="Short form" className="w-full scroll-mt-20 border-b border-[#1A1A1A] bg-[#F9F9F7] text-[#1A1A1A] lg:border-b-0">
       <details
         open
         onToggle={({ currentTarget }) => {
@@ -49,9 +49,9 @@ export function ShortForm() {
         <div id="short-form-reel" className="border-t border-[#1A1A1A]/10 py-5 sm:py-6">
           <article
             id={isStudy ? 'ai-animation' : undefined}
-            className="mx-auto grid max-w-[450px] grid-cols-[minmax(108px,0.8fr)_minmax(0,1.2fr)] items-center justify-items-start gap-4 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8"
+            className="mx-auto grid max-w-[450px] grid-cols-[minmax(108px,0.8fr)_minmax(0,1.2fr)] items-center justify-items-start gap-4 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8 lg:max-w-[560px] lg:grid-cols-[184px_minmax(0,1fr)] lg:gap-10"
           >
-            <div className="relative isolate w-full max-w-[140px] justify-self-center rounded-[1.35rem] border border-[#4b4842] bg-[linear-gradient(145deg,#666159_0%,#34312d_28%,#171715_65%,#4b453e_100%)] px-[4px] py-[7px] shadow-[0_8px_21px_#0002,0_2px_5px_#0003]">
+            <div className="relative isolate w-full max-w-[140px] justify-self-center lg:max-w-[184px] rounded-[1.35rem] border border-[#4b4842] bg-[linear-gradient(145deg,#666159_0%,#34312d_28%,#171715_65%,#4b453e_100%)] px-[4px] py-[7px] shadow-[0_8px_21px_#0002,0_2px_5px_#0003]">
               <div aria-hidden="true" className="pointer-events-none absolute inset-[1px] -z-10 rounded-[1.25rem] bg-[#070708] shadow-[inset_0_0_0_1px_#262522]">
                 <span className="absolute -left-[3px] top-[17%] h-[8px] w-[2px] rounded-l-sm bg-[#4b4842]" />
                 <span className="absolute -left-[3px] top-[24%] h-[13px] w-[2px] rounded-l-sm bg-[#4b4842]" />
