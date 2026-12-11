@@ -103,7 +103,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                     </div>
                   </div>
                   
-                  <div className="flex items-center justify-between text-[10px] text-[#888888] font-mono-spec">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-xs leading-relaxed text-[#555555] font-mono-spec sm:text-[13px]">
                     <span>{project.role}</span>
                     {project.highlightBadge && (
                       <span className="text-[#1A1A1A] font-bold text-[9px] uppercase tracking-wider bg-black/5 px-1.5 py-0.5 border border-black/10">

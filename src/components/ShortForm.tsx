@@ -49,9 +49,9 @@ export function ShortForm() {
         <div id="short-form-reel" className="border-t border-[#1A1A1A]/10 py-5 sm:py-6">
           <article
             id={isStudy ? 'ai-animation' : undefined}
-            className="mx-auto grid max-w-[450px] grid-cols-[minmax(108px,0.8fr)_minmax(0,1.2fr)] items-center justify-items-start gap-4 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8 lg:max-w-[560px] lg:grid-cols-[184px_minmax(0,1fr)] lg:gap-10"
+            className="mx-auto grid max-w-[450px] grid-cols-[minmax(129.6px,0.96fr)_minmax(0,1.04fr)] items-center justify-items-start gap-4 sm:grid-cols-[168px_minmax(0,1fr)] sm:gap-8 lg:max-w-[620px] lg:grid-cols-[239.2px_minmax(0,1fr)] lg:gap-10"
           >
-            <div className="relative isolate w-full max-w-[140px] justify-self-center lg:max-w-[184px] rounded-[1.35rem] border border-[#4b4842] bg-[linear-gradient(145deg,#666159_0%,#34312d_28%,#171715_65%,#4b453e_100%)] px-[4px] py-[7px] shadow-[0_8px_21px_#0002,0_2px_5px_#0003]">
+            <div className="relative isolate w-full max-w-[168px] justify-self-center lg:max-w-[239.2px] rounded-[1.35rem] border border-[#4b4842] bg-[linear-gradient(145deg,#666159_0%,#34312d_28%,#171715_65%,#4b453e_100%)] px-[4px] py-[7px] shadow-[0_8px_21px_#0002,0_2px_5px_#0003]">
               <div aria-hidden="true" className="pointer-events-none absolute inset-[1px] -z-10 rounded-[1.25rem] bg-[#070708] shadow-[inset_0_0_0_1px_#262522]">
                 <span className="absolute -left-[3px] top-[17%] h-[8px] w-[2px] rounded-l-sm bg-[#4b4842]" />
                 <span className="absolute -left-[3px] top-[24%] h-[13px] w-[2px] rounded-l-sm bg-[#4b4842]" />
