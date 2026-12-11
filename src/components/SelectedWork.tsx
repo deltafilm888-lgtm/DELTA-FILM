@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
+import { heroStillSources } from '../data/heroStills';
 import { Play } from 'lucide-react';
 
 interface SelectedWorkProps {
@@ -49,6 +50,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
         {/* Aligned 2-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-9 sm:gap-y-12">
           {filteredProjects.map((project, idx) => {
+            const responsiveStill = heroStillSources[project.stillUrl];
             return (
               <div
                 key={project.id}
@@ -67,7 +69,9 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                 {/* Visual Frame in strict 16:9 Aspect Ratio */}
                 <div className="relative aspect-video bg-[#EAEAEA] border border-[#1A1A1A]/10 overflow-hidden">
                   <img
-                    src={project.stillUrl}
+                    src={responsiveStill?.src ?? project.stillUrl}
+                    srcSet={responsiveStill?.srcSet}
+                    sizes={responsiveStill ? '(min-width: 1720px) 804px, (min-width: 768px) calc((100vw - 112px) / 2), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)' : undefined}
                     alt={project.title}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 ease-out origin-center group-hover:scale-[1.03]"
