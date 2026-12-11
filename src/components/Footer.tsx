@@ -8,14 +8,14 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="w-full bg-[#F9F9F7] py-6 border-t border-[#1A1A1A] text-[11px] text-[#1A1A1A]">
+    <footer className="w-full bg-[#F9F9F7] py-6 border-t border-[#1A1A1A] type-meta type-muted">
       <div className="max-w-[1720px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         
         {/* Left Links */}
-        <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-mono-spec text-[11px] tracking-tight">
+        <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-mono-spec">
           <a
             href="mailto:hello@delta-film.com"
-            className="text-[#1A1A1A] hover:text-[#888888] transition-colors lowercase inline-flex items-center"
+            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
           >
             hello@delta-film.com
           </a>
@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
             href="https://wa.me/84862659753"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#888888] hover:text-[#1A1A1A] transition-colors inline-flex items-center"
+            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
           >
             +84 86 265 9753
           </a>
@@ -31,20 +31,20 @@ export const Footer: React.FC = () => {
             href="https://instagram.com/film.delta"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#888888] hover:text-[#1A1A1A] transition-colors lowercase inline-flex items-center"
+            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
           >
             @film.delta
           </a>
         </div>
 
         {/* Center / Right Copyright */}
-        <div className="flex items-center gap-6 text-[10px] uppercase tracking-widest">
-          <div className="text-[9px] text-[#888888] tracking-[0.2em]">
+        <div className="flex items-center gap-6">
+          <div className="section-label">
             © {currentYear} DELTA FILM
           </div>
           <button
             onClick={scrollToTop}
-            className="text-[9px] text-[#888888] hover:text-[#1A1A1A] tracking-widest cursor-pointer transition-colors"
+            className="section-label cursor-pointer hover:bg-black/5 focus-visible:outline-2"
           >
             [ TOP ↑ ]
           </button>

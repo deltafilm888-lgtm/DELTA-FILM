@@ -73,12 +73,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           className="relative w-full max-w-[1560px] bg-[#111111] border border-white/10 my-auto flex flex-col max-h-[96vh] overflow-hidden"
         >
           {/* Top Header Bar */}
-          <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 text-[11px] uppercase tracking-widest text-[#888888] bg-[#141414]">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 section-label type-muted-inverse bg-[#141414]">
             <div className="flex items-center gap-4">
-              <span className="text-white font-bold tracking-[0.2em]">DELTA FILM</span>
+              <span className="text-white">DELTA FILM</span>
               <span>/</span>
               <span className="text-white">PROJECT #{String(currentIndex + 1).padStart(2, '0')}</span>
-              <span className="hidden sm:inline text-[#888888]">/ {project.category}</span>
+              <span className="hidden sm:inline">/ {project.category}</span>
             </div>
 
             {/* Navigation & Close */}
@@ -91,7 +91,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-[10px] text-[#888888] px-1 font-mono-spec">
+                <span className="type-meta type-muted-inverse px-1 font-mono-spec">
                   {currentIndex + 1} / {projects.length}
                 </span>
                 <button
@@ -107,7 +107,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               <button
                 onClick={onClose}
-                className="flex items-center gap-1.5 text-white hover:text-neutral-400 cursor-pointer transition-colors font-bold text-[10px] tracking-widest"
+                className="flex items-center gap-1.5 text-white hover:text-neutral-400 cursor-pointer transition-colors section-label"
               >
                 <span>CLOSE</span>
                 <X className="w-3.5 h-3.5" />
@@ -143,7 +143,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* 2. Gallery / Stills under the video */}
               <div className="space-y-3 pt-1">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-[#888888]">
+                <div className="flex items-center justify-between section-label type-muted-inverse">
                   <span>STILLS & VISUALS</span>
                   <span className="font-mono-spec">0{selectedImgIndex + 1} / 0{galleryImages.length}</span>
                 </div>
@@ -191,17 +191,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 
                 {/* Title & Role */}
                 <div className="border-b border-white/10 pb-5">
-                  <div className="text-[10px] uppercase tracking-widest text-[#888888] mb-1 font-mono-spec">
+                  <div className="section-label type-muted-inverse mb-1 font-mono-spec">
                     {project.category}
                   </div>
-                  <h2 className="font-project-title text-[22px] sm:text-[26px] font-bold tracking-tight text-white leading-tight mb-2">
+                  <h2 className="type-title text-white mb-2">
                     {project.title}
                   </h2>
-                  <p className="text-[13px] text-neutral-300">
+                  <p className="type-body type-muted-inverse">
                     {project.role}
                   </p>
                   {project.client && (
-                    <p className="text-[11px] text-[#888888] mt-2 uppercase tracking-widest">
+                    <p className="section-label type-muted-inverse mt-2">
                       CLIENT: {project.client}
                     </p>
                   )}
@@ -209,15 +209,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
                 {/* Synopsis / Director Note */}
                 <div className="space-y-2">
-                  <span className="text-[10px] uppercase tracking-widest text-[#888888] block">
+                  <span className="section-label type-muted-inverse block">
                     PROJECT NOTE
                   </span>
-                  <p className="text-[13px] leading-relaxed text-neutral-300">
+                  <p className="type-body type-muted-inverse">
                     {project.synopsis}
                   </p>
                   <a
                     href={editEnquiryLinks(project.title).email}
-                    className="inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-4"
+                    className="inline-flex min-h-11 items-center type-body text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     Request a similar edit
                   </a>
@@ -225,11 +225,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
                 {/* Technical Specifications (Only Camera / Core Gear) */}
                 {project.specs && project.specs.camera && (
-                  <div className="border-t border-white/10 pt-5 space-y-3 text-[10px] uppercase tracking-widest">
-                    <span className="text-[10px] text-[#888888] block mb-2">
+                  <div className="border-t border-white/10 pt-5 space-y-3">
+                    <span className="section-label type-muted-inverse block mb-2">
                       CAMERA SYSTEM
                     </span>
-                    <div className="text-neutral-200 font-mono-spec">
+                    <div className="type-body text-white">
                       {project.specs.camera}
                     </div>
                   </div>

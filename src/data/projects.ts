@@ -11,6 +11,7 @@ import brownEyesRoadImg from '../assets/images/brown-eyes/mountain-road.webp';
 import brownEyesDinnerImg from '../assets/images/brown-eyes/dinner.webp';
 import brownEyesRedImg from '../assets/images/brown-eyes/red-portrait.webp';
 import zippoDobermanImg from '../assets/images/zippo-doberman-car-window.webp';
+import alyonaPushkaNeonImg from '../assets/images/alyona-pushka-neon.webp';
 
 export const PROJECTS: Project[] = [
   {
@@ -140,10 +141,8 @@ export const PROJECTS: Project[] = [
     category: 'MUSIC',
     year: '2019',
     youtubeId: '7sYUZEPIb2E',
-    stillUrl: 'https://i.ytimg.com/vi/7sYUZEPIb2E/hqdefault.jpg',
-    stills: [
-      'https://i.ytimg.com/vi/7sYUZEPIb2E/hqdefault.jpg'
-    ],
+    stillUrl: alyonaPushkaNeonImg,
+    stills: [alyonaPushkaNeonImg],
     highlightBadge: 'THE NEW YORK TIMES · VOGUE',
     synopsis: 'The breakout visual anthem that drew international critical acclaim from The New York Times, Vogue, and TIME magazine, marking a pivotal moment in contemporary European hip-hop cinema.',
     specs: {
@@ -233,8 +232,11 @@ export const PROJECTS: Project[] = [
     youtubeId: 'j6uFFQCs7iE',
     stillUrl: zippoDobermanImg,
     stills: [zippoDobermanImg],
-    synopsis: 'Official music video for Doberman by ZippO, Agape and RUNA.',
-    specs: {}
+    highlightBadge: 'BLACKMAGIC',
+    synopsis: 'Music video for ZippO, Agape and RUNA featuring dancers. Filmed in the evening with additional lighting.',
+    specs: {
+      camera: 'Blackmagic'
+    }
   }
 ];
 

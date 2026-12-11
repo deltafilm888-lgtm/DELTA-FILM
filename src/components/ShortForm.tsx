@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowDownRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const reels = {
   dnd: {
@@ -93,24 +93,24 @@ export function ShortForm() {
             </div>
             <div>
               <div aria-live="polite" aria-atomic="true">
-                <h2 className="font-project-title text-xl font-bold leading-tight tracking-tight sm:text-2xl">{reel.title}</h2>
-                {!isStudy && <p className="mt-1 text-[13px] font-bold">12M total views</p>}
-                <p className="mt-1.5 text-[13px] leading-snug text-[#555555]">{reel.caption}</p>
+                <h2 className="type-title">{reel.title}</h2>
+                {!isStudy && <p className="mt-1 section-label type-muted">12M total views</p>}
+                <p className="mt-2 type-body type-muted">{reel.caption}</p>
                 <a
                   href={reel.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[13px] underline decoration-[#91918d] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="mt-2 inline-flex min-h-8 items-center gap-1 type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {reel.linkLabel}
-                  <ArrowDownRight size={12} aria-hidden="true" />
+                  <ArrowUpRight size={12} aria-hidden="true" />
                 </a>
               </div>
               <button
                 type="button"
                 onClick={switchReel}
                 aria-controls="short-form-reel"
-                className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full text-[11px] font-bold text-[#555555] hover:text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 <span className="grid size-7 place-items-center rounded-full border border-[#1A1A1A]/25" aria-hidden="true">
                   {isStudy ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}

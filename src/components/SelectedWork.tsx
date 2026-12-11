@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
-import { ArrowUpRight, Play, Eye } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 interface SelectedWorkProps {
   projects: Project[];
@@ -29,14 +29,14 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
           </div>
 
           {/* Minimalist Filter Navigation */}
-          <div className="flex items-center gap-2 sm:gap-4 text-[10px] uppercase tracking-widest text-[#888888] overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 sm:gap-4 section-label type-muted overflow-x-auto pb-1 sm:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
                 className={`cursor-pointer transition-colors whitespace-nowrap px-2.5 py-1 ${
                   activeFilter === cat
-                    ? 'text-[#1A1A1A] font-bold border-b border-[#1A1A1A]'
+                    ? 'text-[#1A1A1A] border-b border-[#1A1A1A]'
                     : 'hover:text-[#1A1A1A]'
                 }`}
               >
@@ -70,22 +70,18 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                     src={project.stillUrl}
                     alt={project.title}
                     referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover transition-transform duration-500 ease-out origin-center ${
-                      project.id === 'alyona-alyona-pushka'
-                        ? 'scale-[1.34] group-hover:scale-[1.38]'
-                        : 'group-hover:scale-[1.03]'
-                    }`}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out origin-center group-hover:scale-[1.03]"
                     loading="lazy"
                   />
 
                   {/* Top-left Index Slate */}
-                  <div className="absolute top-3 left-3 text-[9px] uppercase tracking-widest font-mono-spec text-white/90 bg-black/75 px-2 py-0.5 border border-white/10 flex items-center gap-1.5">
+                  <div className="absolute top-3 left-3 section-label text-white bg-black/75 px-2 py-0.5 border border-white/10 flex items-center gap-1.5">
                     <span>{String(idx + 1).padStart(2, '0')} / {project.category}</span>
                   </div>
 
                   {/* Subtle Viewfinder Play on hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none bg-black/25">
-                    <div className="w-11 h-11 bg-[#F9F9F7] text-[#1A1A1A] flex items-center justify-center font-bold text-[10px] tracking-widest shadow-md">
+                    <div className="w-11 h-11 bg-[#F9F9F7] text-[#1A1A1A] flex items-center justify-center font-bold shadow-md">
                       <Play className="w-4 h-4 fill-[#1A1A1A] ml-0.5" />
                     </div>
                   </div>
@@ -94,19 +90,15 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                 {/* Minimalist Project Info */}
                 <div className="space-y-1 pt-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-project-title text-[11px] sm:text-[13px] tracking-wider uppercase font-bold text-[#1A1A1A] group-hover:text-black">
+                    <h3 className="section-label">
                       {project.title}
                     </h3>
-                    <div className="text-[10px] tracking-widest text-[#888888] font-mono-spec flex items-center gap-1 group-hover:text-[#1A1A1A] transition-colors whitespace-nowrap">
-                      <span>VIEW</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </div>
                   </div>
                   
-                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-xs leading-relaxed text-[#555555] font-mono-spec sm:text-[13px]">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 type-meta type-muted">
                     <span>{project.role}</span>
                     {project.highlightBadge && (
-                      <span className="text-[#1A1A1A] font-bold text-[9px] uppercase tracking-wider bg-black/5 px-1.5 py-0.5 border border-black/10">
+                      <span className="section-label bg-black/5 px-1.5 py-0.5 border border-black/10">
                         {project.highlightBadge}
                       </span>
                     )}
