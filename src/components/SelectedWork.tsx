@@ -90,7 +90,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                 {/* Minimalist Project Info */}
                 <div className="space-y-1 pt-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="type-title">
+                    <h3 className="section-label">
                       {project.title}
                     </h3>
                   </div>
