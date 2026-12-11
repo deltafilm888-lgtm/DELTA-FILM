@@ -8,7 +8,7 @@ import zippoDobermanImg from '../assets/images/zippo-doberman.jpg';
 export const PROJECTS: Project[] = [
   {
     id: 'zippo-karie-glaza',
-    title: 'ZippO - Brown Eyes / Карие глаза',
+    title: 'ZippO - Brown Eyes',
     client: 'ZippO',
     artistOrClient: 'ZippO',
     role: 'Director & Editor',
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'zippo-doberman',
-    title: 'ZippO, Agape, RUNA - Доберман',
+    title: 'ZippO, Agape & RUNA - Doberman',
     artistOrClient: 'ZippO, Agape, RUNA',
     role: 'Music Video',
     category: 'MUSIC',
@@ -38,14 +38,14 @@ export const PROJECTS: Project[] = [
     youtubeId: 'j6uFFQCs7iE',
     stillUrl: zippoDobermanImg,
     stills: [zippoDobermanImg],
-    synopsis: 'Official music video for “Доберман” by ZippO, Agape and RUNA.',
+    synopsis: 'Official music video for Doberman by ZippO, Agape and RUNA.',
     specs: {}
   },
   {
     id: 'chbd-intro-branding',
-    title: 'ЧТО БЫЛО ДАЛЬШЕ? (ЧБД) — BRAND IDENTITY & SHOW INTRO',
+    title: 'What Happened Next? (CHBD) - Brand Identity & Show Intro',
     client: 'LABELCOM / TNT PREMIER',
-    artistOrClient: 'ЧБД / LABELCOM',
+    artistOrClient: 'CHBD / LABELCOM',
     role: 'Creative Director & Visual Design',
     category: 'SHOW',
     year: '2021',
@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
       'https://i.ytimg.com/vi/IINnt0YfCuQ/maxresdefault.jpg'
     ],
     highlightBadge: '#1 COMEDY SHOW',
-    synopsis: 'Visual identity, motion design, and opening title sequences for "Что Было Дальше?" — the most influential comedy show format in Eastern Europe, created in collaboration with TNT.',
+    synopsis: 'Visual identity, motion design, and opening title sequences for What Happened Next?, a comedy series created in collaboration with TNT.',
     specs: {
       camera: 'ARRI Alexa Mini LF + VFX'
     },
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'niletto-lyubimka',
-    title: 'NILETTO — ЛЮБИМКА',
+    title: 'NILETTO - Lyubimka',
     client: 'NILETTO / ZION MUSIC',
     artistOrClient: 'NILETTO',
     role: 'Director & Editor',
@@ -91,7 +91,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'mts-tariff-x',
-    title: 'MTS TELECOM — TARIFF X ft. BIG BABY TAPE',
+    title: 'MTS TELECOM - TARIFF X ft. BIG BABY TAPE',
     client: 'MTS TELECOM',
     artistOrClient: 'MTS Telecom x Big Baby Tape',
     role: 'Director',
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'sberbank-future',
-    title: 'SBERBANK — COMMERCIAL & ECOSYSTEM CAMPAIGN',
+    title: 'SBERBANK - COMMERCIAL & ECOSYSTEM CAMPAIGN',
     client: 'SBERBANK',
     artistOrClient: 'Sberbank Innovation',
     role: 'Director & Editor',
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'alyona-alyona-pushka',
-    title: 'alyona alyona — ПУШКА',
+    title: 'alyona alyona - Pushka',
     client: 'HITRECORD / DEF JAM POLAND',
     artistOrClient: 'alyona alyona',
     role: 'Director & Editor',
@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'siromaha-siromag',
-    title: 'KOZAK SIROMAHA — НОРМАЛЬНО',
+    title: 'KOZAK SIROMAHA - Normalno',
     client: 'ENKO MUSIC',
     artistOrClient: 'KOZAK SIROMAHA',
     role: 'Director & Editor',
@@ -186,7 +186,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'brutalbois-feel-ya',
-    title: 'BRUTALBOIS — FEEL YA',
+    title: 'BRUTALBOIS - FEEL YA',
     client: 'DELTA ARTHUR / BRUTALBOIS',
     artistOrClient: 'BRUTALBOIS',
     role: 'Director & Editor',
@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'kalush-ne-marynui',
-    title: 'KALUSH — НЕ МАРИНУЙ',
+    title: 'KALUSH - Ne Marynui',
     client: 'DEF JAM / ENKO',
     artistOrClient: 'KALUSH',
     role: 'Director & Editor',
