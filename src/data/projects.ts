@@ -10,7 +10,7 @@ import brownEyesHorseImg from '../assets/images/brown-eyes/horse-portrait.webp';
 import brownEyesRoadImg from '../assets/images/brown-eyes/mountain-road.webp';
 import brownEyesDinnerImg from '../assets/images/brown-eyes/dinner.webp';
 import brownEyesRedImg from '../assets/images/brown-eyes/red-portrait.webp';
-import zippoDobermanImg from '../assets/images/zippo-doberman.jpg';
+import zippoDobermanImg from '../assets/images/zippo-doberman-car-window.webp';
 
 export const PROJECTS: Project[] = [
   {
