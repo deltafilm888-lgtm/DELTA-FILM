@@ -1,56 +1,39 @@
-import React from 'react';
+import { StudioMark } from './StudioMark';
 
-export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+const linkClass = 'inline-flex min-h-11 items-center type-body type-muted hover:text-[#1A1A1A] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4';
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+export function Footer() {
   return (
-    <footer className="w-full bg-[#F9F9F7] py-6 border-t border-[#1A1A1A] type-meta type-muted">
-      <div className="max-w-[1720px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        
-        {/* Left Links */}
-        <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-mono-spec">
-          <a
-            href="mailto:hello@delta-film.com"
-            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
-          >
+    <footer id="contact" className="w-full scroll-mt-20 border-t border-[#1A1A1A] bg-[#F9F9F7]">
+      <div className="mx-auto grid max-w-[1720px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 px-4 py-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8 sm:px-8">
+        <h2 className="type-title">Let’s make something.</h2>
+        <nav aria-label="Contact links" className="col-span-2 flex min-w-0 flex-wrap gap-x-5 md:col-span-1 md:justify-center md:gap-x-7">
+          <a href="mailto:hello@delta-film.com" className={linkClass}>
             hello@delta-film.com
           </a>
           <a
             href="https://wa.me/84862659753"
+            aria-label="WhatsApp: +84 86 265 9753"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
+            className={linkClass}
           >
             +84 86 265 9753
           </a>
           <a
             href="https://instagram.com/film.delta"
+            aria-label="Instagram: @film.delta"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:bg-black/5 focus-visible:outline-2 inline-flex items-center"
+            className={linkClass}
           >
             @film.delta
           </a>
+        </nav>
+        <div role="img" aria-label="DELTA FILM" className="col-start-2 row-start-1 justify-self-end md:col-start-3">
+          <StudioMark className="h-auto w-8 sm:w-9" />
         </div>
-
-        {/* Center / Right Copyright */}
-        <div className="flex items-center gap-6">
-          <div className="section-label">
-            © {currentYear} DELTA FILM
-          </div>
-          <button
-            onClick={scrollToTop}
-            className="section-label cursor-pointer hover:bg-black/5 focus-visible:outline-2"
-          >
-            [ TOP ↑ ]
-          </button>
-        </div>
-
       </div>
     </footer>
   );
-};
+}

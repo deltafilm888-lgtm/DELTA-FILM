@@ -11,8 +11,8 @@ const reels = {
     linkLabel: 'On @dndactive.co',
   },
   study: {
-    title: 'AI Animation Study',
-    caption: 'A short character and voiceover test.',
+    title: 'AI Animation',
+    caption: 'Short cartoon.',
     video: '/short-form/ai-animation.mp4',
     poster: '/short-form/ai-animation-poster.webp',
     link: 'https://vimeo.com/1252889217',
@@ -42,7 +42,7 @@ export function ShortForm() {
         }}
         className="group mx-auto max-w-[1720px] px-4 sm:px-8"
       >
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 section-label focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 type-section-title focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
           Short Form
           <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
         </summary>
@@ -91,8 +91,9 @@ export function ShortForm() {
                 )}
               </div>
             </div>
-            <div>
-              <div aria-live="polite" aria-atomic="true">
+            <div className="grid w-full min-w-0 grid-rows-[10.5rem_44px] gap-2 sm:grid-rows-[8.75rem_44px]">
+              <p role="status" className="sr-only">Showing {reel.title}</p>
+              <div className="self-end" aria-live="polite" aria-atomic="true">
                 <h2 className="type-title">{reel.title}</h2>
                 {!isStudy && <p className="mt-1 section-label type-muted">12M total views</p>}
                 <p className="mt-2 type-body type-muted">{reel.caption}</p>
@@ -100,19 +101,19 @@ export function ShortForm() {
                   href={reel.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-8 items-center gap-1 type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="-ml-2 mt-2 inline-flex min-h-8 items-center gap-1 rounded-md px-2 type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {reel.linkLabel}
-                  <ArrowUpRight size={12} aria-hidden="true" />
+                  <ArrowUpRight size={12} aria-hidden="true" className="shrink-0" />
                 </a>
               </div>
               <button
                 type="button"
                 onClick={switchReel}
                 aria-controls="short-form-reel"
-                className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="flex h-11 w-full max-w-[11.5rem] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 max-[359px]:text-[13px]!"
               >
-                <span className="grid size-7 place-items-center rounded-full border border-[#1A1A1A]/25" aria-hidden="true">
+                <span className="hidden size-[22px] shrink-0 place-items-center rounded-full border border-[#1A1A1A]/25 min-[390px]:grid sm:size-7" aria-hidden="true">
                   {isStudy ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
                 </span>
                 {isStudy ? 'Back to DND Active' : 'Next clip'}

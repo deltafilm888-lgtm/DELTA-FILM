@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ShortForm } from './components/ShortForm';
 import { SelectedWork } from './components/SelectedWork';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { PROJECTS } from './data/projects';
@@ -11,13 +10,6 @@ import { Project } from './types';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const handleScrollToWork = () => {
-    const el = document.getElementById('selected-work');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const handleScrollToContact = () => {
     const el = document.getElementById('contact');
@@ -37,7 +29,6 @@ export default function App() {
 
       {/* 1. HEADER */}
       <Header
-        onScrollToWork={handleScrollToWork}
         onScrollToContact={handleScrollToContact}
       />
 
@@ -46,7 +37,6 @@ export default function App() {
         <Hero
           featuredProject={PROJECTS[0]}
           onOpenFeaturedProject={handleOpenFeaturedProject}
-          onScrollToWork={handleScrollToWork}
         />
 
         <ShortForm />
@@ -57,8 +47,6 @@ export default function App() {
           onSelectProject={(project) => setSelectedProject(project)}
         />
 
-        {/* 4. CONTACT */}
-        <Contact />
       </main>
 
       {/* 5. FOOTER */}

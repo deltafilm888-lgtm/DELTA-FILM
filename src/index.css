@@ -64,6 +64,10 @@
   text-transform: uppercase;
 }
 
+@media (max-width: 639px) {
+  #book-an-edit .type-display { font-size: clamp(2.85rem, 8.25vw, 3.6rem); }
+}
+
 .type-title {
   font-size: 1.125rem;
   font-weight: 700;
@@ -93,6 +97,26 @@
 .section-label {
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.type-section-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .type-section-title { font-size: 1rem; }
+}
+
+.type-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 

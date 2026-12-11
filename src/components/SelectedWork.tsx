@@ -17,13 +17,13 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
     : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="selected-work" className="w-full bg-[#F9F9F7] py-12 sm:py-20 lg:pt-8 border-b border-[#1A1A1A]">
+    <section id="selected-work" className="w-full bg-[#F9F9F7] py-10 sm:py-14 lg:pt-8">
       <div className="max-w-[1720px] mx-auto px-4 sm:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 mb-8 sm:mb-12 border-b border-[#1A1A1A] gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 mb-6 sm:mb-9 border-b border-[#1A1A1A] gap-3">
           <div className="flex items-baseline gap-4">
-            <h2 className="section-label text-[#1A1A1A]">
+            <h2 className="type-section-title text-[#1A1A1A]">
               SELECTED WORKS
             </h2>
           </div>
@@ -47,12 +47,12 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
         </div>
 
         {/* Aligned 2-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-12 sm:gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-9 sm:gap-y-12">
           {filteredProjects.map((project, idx) => {
             return (
               <div
                 key={project.id}
-                className="group cursor-pointer space-y-3"
+                className="group cursor-pointer space-y-2 focus-visible:outline-2 focus-visible:outline-offset-4"
                 role="button"
                 tabIndex={0}
                 aria-label={`View project: ${project.title}`}
@@ -90,15 +90,15 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                 {/* Minimalist Project Info */}
                 <div className="space-y-1 pt-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="section-label">
+                    <h3 className="type-title">
                       {project.title}
                     </h3>
                   </div>
                   
-                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 type-meta type-muted">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 type-body type-muted">
                     <span>{project.role}</span>
                     {project.highlightBadge && (
-                      <span className="section-label bg-black/5 px-1.5 py-0.5 border border-black/10">
+                      <span className="type-tag bg-black/5 px-2 py-0.5">
                         {project.highlightBadge}
                       </span>
                     )}

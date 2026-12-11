@@ -8,10 +8,9 @@ const enquiry = editEnquiryLinks();
 interface HeroProps {
   featuredProject: Project;
   onOpenFeaturedProject?: () => void;
-  onScrollToWork?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProject, onScrollToWork }) => {
+export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProject }) => {
   const [activeStill, setActiveStill] = useState(0);
   const stills = featuredProject.stills?.length ? featuredProject.stills : [featuredProject.stillUrl];
   const isBrownEyes = featuredProject.id === 'zippo-karie-glaza';
@@ -47,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Main Cinematic Visual (Left 8 Cols) */}
-          <div className="lg:col-span-8 flex flex-col space-y-3">
+          <figure className="lg:col-span-8 flex flex-col space-y-3">
             <button
               type="button"
               aria-label={`View featured project: ${featuredProject.title}`}
@@ -63,12 +62,9 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                 className="w-full h-full object-cover object-center"
               />
               <span className="absolute inset-0 border border-white/10 pointer-events-none"></span>
-              <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none section-label bg-black/80 px-3 py-2 border border-white/20">
-                Featured Work · {featuredProject.title}
-              </span>
             </button>
 
-            <div className="flex items-center justify-between gap-3 type-meta type-muted">
+            <figcaption className="flex items-center justify-between gap-3">
               {stills.length > 1 && (
                 <div
                   role="group"
@@ -92,46 +88,17 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                   </button>
                 </div>
               )}
-              {stills.length === 1 && <span className="ml-auto text-right">Available for freelance work</span>}
-            </div>
-          </div>
-
-          {/* Right Column: Statement & Direct Actions */}
-          <div className="lg:col-span-4 flex flex-col justify-between h-full pt-1 lg:pt-2 space-y-8">
-            <div className="space-y-6">
-              
-              <div className="space-y-4">
-                <p className="type-body type-muted">
-                  I’m Artem Sambura, a freelance director and editor working across VFX and 3D. I cut music videos and brand films, handle the grade and sound design, and deliver social versions from the same footage. My work includes campaigns for MTS and Sberbank.
-                </p>
+              <div className="ml-auto min-w-0 text-right">
+                <span className="type-meta type-muted block">Featured work</span>
+                <span className="type-body block">{featuredProject.title}</span>
               </div>
+            </figcaption>
+          </figure>
 
-              <div className="pt-2 border-t border-[#1A1A1A]/10">
-                <div className="section-label mb-1">
-                  DIRECT CONTACT
-                </div>
-                <a
-                  href="mailto:hello@delta-film.com"
-                  className="type-body type-muted hover:bg-black/5 block w-fit"
-                >
-                  hello@delta-film.com
-                </a>
-              </div>
-
-            </div>
-
-            {/* Quick Action Button */}
-            <div className="pt-6 border-t border-[#1A1A1A]/10">
-              <a
-                href="#selected-work"
-                onClick={onScrollToWork}
-                className="w-full py-3.5 border border-[#1A1A1A] bg-[#1A1A1A] text-[#F9F9F7] hover:bg-transparent hover:text-[#1A1A1A] section-label transition-all duration-150 cursor-pointer flex items-center justify-between px-4"
-              >
-                <span>SELECTED WORKS</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-
+          <div className="lg:col-span-4 lg:pt-2">
+            <p className="type-body type-muted">
+              I’m Artem Sambura, a freelance director and editor working across VFX and 3D. I cut music videos and brand films, handle the grade and sound design, and deliver social versions from the same footage. My work includes campaigns for MTS and Sberbank.
+            </p>
           </div>
 
         </div>
