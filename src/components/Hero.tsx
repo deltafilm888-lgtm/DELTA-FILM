@@ -16,8 +16,6 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
   const stills = featuredProject.stills?.length ? featuredProject.stills : [featuredProject.stillUrl];
   const isBrownEyes = featuredProject.id === 'zippo-karie-glaza';
   const stillIndex = activeStill % stills.length;
-  const formattedIndex = String(stillIndex + 1).padStart(2, '0');
-  const formattedTotal = String(stills.length).padStart(2, '0');
 
   function stepStill(direction: number) {
     setActiveStill((previous) => (previous + direction + stills.length) % stills.length);
@@ -89,15 +87,15 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                   <button type="button" aria-label="Previous still" onClick={() => stepStill(-1)} className="grid size-11 place-items-center border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F9F7] focus-visible:outline-2 focus-visible:outline-offset-2">
                     <ChevronLeft size={16} aria-hidden="true" />
                   </button>
-                  <span aria-live="polite" aria-atomic="true" className="min-w-[4.5ch] text-center tabular-nums">
-                    <span className="sr-only">Still </span>{formattedIndex} / {formattedTotal}
+                  <span aria-live="polite" aria-atomic="true" className="sr-only">
+                    Still {stillIndex + 1} of {stills.length}
                   </span>
                   <button type="button" aria-label="Next still" onClick={() => stepStill(1)} className="grid size-11 place-items-center border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F9F7] focus-visible:outline-2 focus-visible:outline-offset-2">
                     <ChevronRight size={16} aria-hidden="true" />
                   </button>
                 </div>
               )}
-              <span className="ml-auto text-right">Available for freelance work</span>
+              {stills.length === 1 && <span className="ml-auto text-right">Available for freelance work</span>}
             </div>
           </div>
 
