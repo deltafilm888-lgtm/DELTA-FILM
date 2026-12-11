@@ -34,7 +34,7 @@ export function ShortForm() {
   }
 
   return (
-    <section id="short-form" aria-label="Short form" className="w-full scroll-mt-20 border-b border-[#1A1A1A] bg-[#F9F9F7] text-[#1A1A1A] lg:border-b-0">
+    <section id="short-form" aria-label="Short form" className="w-full scroll-mt-20 border-t border-[#1A1A1A] bg-[#F9F9F7] text-[#1A1A1A]">
       <details
         open
         onToggle={({ currentTarget }) => {

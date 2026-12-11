@@ -25,7 +25,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 mb-6 sm:mb-9 border-b border-[#1A1A1A] gap-3">
           <div className="flex items-baseline gap-4">
             <h2 className="type-section-title text-[#1A1A1A]">
-              Long Form
+              Selected Works
             </h2>
           </div>
 

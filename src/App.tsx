@@ -39,13 +39,13 @@ export default function App() {
           onOpenFeaturedProject={handleOpenFeaturedProject}
         />
 
-        <ShortForm />
-
         {/* 3. SELECTED WORK */}
         <SelectedWork
           projects={PROJECTS}
           onSelectProject={(project) => setSelectedProject(project)}
         />
+
+        <ShortForm />
 
       </main>
 
