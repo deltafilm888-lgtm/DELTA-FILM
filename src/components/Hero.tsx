@@ -88,9 +88,10 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                   </button>
                 </div>
               )}
-              <div className="ml-auto min-w-0 text-right">
-                <span className="type-meta type-muted block">Featured work</span>
-                <span className="type-body block">{featuredProject.title}</span>
+              <div className="ml-auto min-w-0 border border-[#1A1A1A] bg-[#1A1A1A] px-3 py-2 text-right section-label text-[#F9F9F7] sm:flex sm:items-center sm:gap-2">
+                <span className="block">Featured work</span>
+                <span className="hidden sm:inline" aria-hidden="true">·</span>
+                <span className="block">{featuredProject.title}</span>
               </div>
             </figcaption>
           </figure>
