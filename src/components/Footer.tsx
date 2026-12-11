@@ -7,6 +7,7 @@ const contacts = [
   { id: 'phone', label: 'WhatsApp', value: '+84 86 265 9753', href: 'https://wa.me/84862659753', copyLabel: 'Copy phone number', confirmation: 'Phone number copied.' },
 ] as const;
 
+const instagramUrl = 'https://instagram.com/film.delta';
 const contactValueClass = 'min-w-0 break-words text-[clamp(1.25rem,5.65vw,2.125rem)] font-bold leading-tight tracking-tight hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 lg:text-[clamp(1.625rem,2.45vw,2.25rem)]';
 const contactActionClass = 'section-label inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 border border-[#1A1A1A]/30 px-2.5 transition-colors hover:border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F9F7] focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-w-[110px] lg:min-w-11 xl:min-w-[110px]';
 
@@ -64,7 +65,7 @@ export function Footer() {
             <div className="section-label type-muted mb-1.5">Instagram</div>
             <div className="flex items-center justify-between gap-2 sm:gap-4">
               <a
-                href="https://instagram.com/film.delta"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={contactValueClass}
@@ -72,9 +73,11 @@ export function Footer() {
                 @film.delta
               </a>
               <a
-                href="#top"
-                aria-label="Back to top"
-                title="Back to top"
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DELTA FILM on Instagram"
+                title="Open Instagram"
                 className={contactActionClass}
               >
                 <StudioMark className="h-auto w-6" />
