@@ -44,6 +44,7 @@ export default function App() {
       <main className="flex-1 w-full">
         {/* 2. HERO */}
         <Hero
+          featuredProject={PROJECTS[0]}
           onOpenFeaturedProject={handleOpenFeaturedProject}
           onScrollToWork={handleScrollToWork}
         />

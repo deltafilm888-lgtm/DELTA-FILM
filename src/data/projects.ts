@@ -3,8 +3,44 @@ import sberbankAdImg from '../assets/images/sberbank_ad_final_1787727855659.jpg'
 import sberbankNeonCardImg from '../assets/images/sberbank-neon-card-campaign.png';
 import forbesNilettoImg from '../assets/images/forbes.jpg';
 import zippoKarieGlazaImg from '../assets/images/zippo-karie-glaza.jpg';
+import zippoDobermanImg from '../assets/images/zippo-doberman.jpg';
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'zippo-karie-glaza',
+    title: 'ZippO - Brown Eyes / Карие глаза',
+    client: 'ZippO',
+    artistOrClient: 'ZippO',
+    role: 'Director & Editor',
+    category: 'MUSIC',
+    year: '2019',
+    youtubeId: 'ydKsxTYYnCE',
+    stillUrl: zippoKarieGlazaImg,
+    stills: [zippoKarieGlazaImg],
+    highlightBadge: 'CINEMATIC',
+    synopsis: 'Cinematic music video for ZippO, shot on ARRI Alexa Mini LF with anamorphic lenses.',
+    specs: {
+      camera: 'ARRI Alexa Mini LF · Anamorphic Lenses'
+    },
+    credits: [
+      { role: 'Director & Editor', name: 'Artem Sambura' },
+      { role: 'Cinematography', name: 'Basket Films' },
+      { role: 'Artist', name: 'ZippO' }
+    ]
+  },
+  {
+    id: 'zippo-doberman',
+    title: 'ZippO, Agape, RUNA - Доберман',
+    artistOrClient: 'ZippO, Agape, RUNA',
+    role: 'Music Video',
+    category: 'MUSIC',
+    year: '2023',
+    youtubeId: 'j6uFFQCs7iE',
+    stillUrl: zippoDobermanImg,
+    stills: [zippoDobermanImg],
+    synopsis: 'Official music video for “Доберман” by ZippO, Agape and RUNA.',
+    specs: {}
+  },
   {
     id: 'chbd-intro-branding',
     title: 'ЧТО БЫЛО ДАЛЬШЕ? (ЧБД) — BRAND IDENTITY & SHOW INTRO',
@@ -51,28 +87,6 @@ export const PROJECTS: Project[] = [
       { role: 'Director', name: 'Artem Sambura' },
       { role: 'Editor', name: 'Artem Sambura' },
       { role: 'Artist', name: 'NILETTO' }
-    ]
-  },
-  {
-    id: 'zippo-karie-glaza',
-    title: 'ZippO — Brown Eyes',
-    client: 'ZippO',
-    artistOrClient: 'ZippO',
-    role: 'Director & Editor',
-    category: 'MUSIC',
-    year: '2019',
-    youtubeId: 'ydKsxTYYnCE',
-    stillUrl: zippoKarieGlazaImg,
-    stills: [zippoKarieGlazaImg],
-    highlightBadge: 'CINEMATIC',
-    synopsis: 'Cinematic music video for ZippO, shot on ARRI Alexa Mini LF with anamorphic lenses.',
-    specs: {
-      camera: 'ARRI Alexa Mini LF · Anamorphic Lenses'
-    },
-    credits: [
-      { role: 'Director & Editor', name: 'Artem Sambura' },
-      { role: 'Cinematography', name: 'Basket Films' },
-      { role: 'Artist', name: 'ZippO' }
     ]
   },
   {

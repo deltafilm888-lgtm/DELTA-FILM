@@ -70,7 +70,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
                     src={project.stillUrl}
                     alt={project.title}
                     referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover grayscale group-hover:grayscale-0 opacity-90 group-hover:opacity-100 transition-all duration-500 ease-out origin-center ${
+                    className={`w-full h-full object-cover transition-transform duration-500 ease-out origin-center ${
                       project.id === 'alyona-alyona-pushka'
                         ? 'scale-[1.34] group-hover:scale-[1.38]'
                         : project.id === 'zippo-karie-glaza'
@@ -82,7 +82,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
 
                   {/* Top-left Index Slate */}
                   <div className="absolute top-3 left-3 text-[9px] uppercase tracking-widest font-mono-spec text-white/90 bg-black/75 px-2 py-0.5 border border-white/10 flex items-center gap-1.5">
-                    <span>0{idx + 1} / {project.category}</span>
+                    <span>{String(idx + 1).padStart(2, '0')} / {project.category}</span>
                   </div>
 
                   {/* Subtle Viewfinder Play on hover */}

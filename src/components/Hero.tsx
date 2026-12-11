@@ -1,14 +1,16 @@
 import React from 'react';
 import { editEnquiryLinks } from '../data/editEnquiries';
+import type { Project } from '../types';
 
 const enquiry = editEnquiryLinks();
 
 interface HeroProps {
+  featuredProject: Project;
   onOpenFeaturedProject?: () => void;
   onScrollToWork?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWork }) => {
+export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProject, onScrollToWork }) => {
   return (
     <section className="relative w-full border-b border-[#1A1A1A] bg-[#F9F9F7] overflow-hidden">
       {/* Centered Large Bold Title Section */}
@@ -36,37 +38,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenFeaturedProject, onScrollToWor
           
           {/* Main Cinematic Visual (Left 8 Cols) */}
           <div className="lg:col-span-8 flex flex-col space-y-3">
-            <div 
-              className="relative w-full aspect-video bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10"
+            <button
+              type="button"
+              aria-label={`View featured project: ${featuredProject.title}`}
+              className="relative block w-full aspect-video bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10 focus-visible:outline-2 focus-visible:outline-offset-4"
               onClick={onOpenFeaturedProject}
             >
-              {/* Background Cinematic Visual / Video Loop */}
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 opacity-90 group-hover:opacity-100 transition-all duration-700 ease-out group-hover:scale-[1.02]"
-                poster="https://i.ytimg.com/vi/IINnt0YfCuQ/maxresdefault.jpg"
-              >
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-silhouette-of-a-man-in-a-darkened-room-41972-large.mp4" type="video/mp4" />
-              </video>
-
-              {/* Viewfinder Border */}
-              <div className="absolute inset-0 border border-white/10 pointer-events-none"></div>
-
-              {/* Featured Project Label */}
-              <div className="absolute bottom-6 left-6 text-white text-left select-none">
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-mono-spec bg-black/75 backdrop-blur-xs px-3 py-1.5 border border-white/20 text-white font-medium">
-                  FEATURED WORK
-                </div>
-              </div>
-
-              {/* Hover Badge */}
-              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#F9F9F7] text-[#1A1A1A] text-[9px] uppercase tracking-widest px-3 py-1.5 font-bold">
-                VIEW PROJECT
-              </div>
-            </div>
+              <img
+                src={featuredProject.stillUrl}
+                alt=""
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover object-center transition-transform duration-700 ease-out ${featuredProject.id === 'zippo-karie-glaza' ? 'scale-[1.36] group-hover:scale-[1.4]' : 'group-hover:scale-[1.02]'}`}
+              />
+              <span className="absolute inset-0 border border-white/10 pointer-events-none"></span>
+              <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-mono-spec bg-black/80 px-3 py-2 border border-white/20 font-medium">
+                Featured Work · {featuredProject.title}
+              </span>
+              <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-[#F9F9F7] text-[#1A1A1A] text-[9px] uppercase tracking-widest px-3 py-1.5 font-bold">
+                View Project
+              </span>
+            </button>
 
             {/* Clean minimalist caption */}
             <div className="flex items-center justify-end text-[11px] tracking-wider uppercase text-[#888888] font-mono-spec">
