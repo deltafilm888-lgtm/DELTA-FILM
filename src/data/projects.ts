@@ -3,6 +3,13 @@ import sberbankAdImg from '../assets/images/sberbank_ad_final_1787727855659.jpg'
 import sberbankNeonCardImg from '../assets/images/sberbank-neon-card-campaign.png';
 import forbesNilettoImg from '../assets/images/forbes.jpg';
 import zippoBrownEyesLakeImg from '../assets/images/zippo-brown-eyes-lake.webp';
+import brownEyesTreeImg from '../assets/images/brown-eyes/tree-musician.webp';
+import brownEyesCanyonImg from '../assets/images/brown-eyes/canyon.webp';
+import brownEyesAlpineImg from '../assets/images/brown-eyes/alpine-lake.webp';
+import brownEyesHorseImg from '../assets/images/brown-eyes/horse-portrait.webp';
+import brownEyesRoadImg from '../assets/images/brown-eyes/mountain-road.webp';
+import brownEyesDinnerImg from '../assets/images/brown-eyes/dinner.webp';
+import brownEyesRedImg from '../assets/images/brown-eyes/red-portrait.webp';
 import zippoDobermanImg from '../assets/images/zippo-doberman.jpg';
 
 export const PROJECTS: Project[] = [
@@ -16,7 +23,7 @@ export const PROJECTS: Project[] = [
     year: '2019',
     youtubeId: 'ydKsxTYYnCE',
     stillUrl: zippoBrownEyesLakeImg,
-    stills: [zippoBrownEyesLakeImg],
+    stills: [zippoBrownEyesLakeImg, brownEyesTreeImg, brownEyesCanyonImg, brownEyesAlpineImg, brownEyesHorseImg, brownEyesRoadImg, brownEyesDinnerImg, brownEyesRedImg],
     highlightBadge: 'CINEMATIC',
     synopsis: 'Cinematic music video for ZippO, shot on ARRI Alexa Mini LF with anamorphic lenses.',
     specs: {
@@ -27,19 +34,6 @@ export const PROJECTS: Project[] = [
       { role: 'Cinematography', name: 'Basket Films' },
       { role: 'Artist', name: 'ZippO' }
     ]
-  },
-  {
-    id: 'zippo-doberman',
-    title: 'ZippO, Agape & RUNA - Doberman',
-    artistOrClient: 'ZippO, Agape, RUNA',
-    role: 'Music Video',
-    category: 'MUSIC',
-    year: '2023',
-    youtubeId: 'j6uFFQCs7iE',
-    stillUrl: zippoDobermanImg,
-    stills: [zippoDobermanImg],
-    synopsis: 'Official music video for Doberman by ZippO, Agape and RUNA.',
-    specs: {}
   },
   {
     id: 'chbd-intro-branding',
@@ -228,6 +222,19 @@ export const PROJECTS: Project[] = [
       { role: 'Director', name: 'Artem Sambura' },
       { role: 'Artist', name: 'KALUSH' }
     ]
+  },
+  {
+    id: 'zippo-doberman',
+    title: 'ZippO, Agape & RUNA - Doberman',
+    artistOrClient: 'ZippO, Agape, RUNA',
+    role: 'Music Video',
+    category: 'MUSIC',
+    year: '2023',
+    youtubeId: 'j6uFFQCs7iE',
+    stillUrl: zippoDobermanImg,
+    stills: [zippoDobermanImg],
+    synopsis: 'Official music video for Doberman by ZippO, Agape and RUNA.',
+    specs: {}
   }
 ];
 

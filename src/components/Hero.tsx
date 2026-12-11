@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { editEnquiryLinks } from '../data/editEnquiries';
 import type { Project } from '../types';
 
@@ -11,6 +12,17 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProject, onScrollToWork }) => {
+  const [activeStill, setActiveStill] = useState(0);
+  const stills = featuredProject.stills?.length ? featuredProject.stills : [featuredProject.stillUrl];
+  const isBrownEyes = featuredProject.id === 'zippo-karie-glaza';
+  const stillIndex = activeStill % stills.length;
+  const formattedIndex = String(stillIndex + 1).padStart(2, '0');
+  const formattedTotal = String(stills.length).padStart(2, '0');
+
+  function stepStill(direction: number) {
+    setActiveStill((previous) => (previous + direction + stills.length) % stills.length);
+  }
+
   return (
     <section className="relative w-full border-b border-[#1A1A1A] bg-[#F9F9F7] overflow-hidden">
       {/* Centered Large Bold Title Section */}
@@ -41,15 +53,16 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
             <button
               type="button"
               aria-label={`View featured project: ${featuredProject.title}`}
-              className={`relative block w-full bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10 focus-visible:outline-2 focus-visible:outline-offset-4 ${featuredProject.id === 'zippo-karie-glaza' ? 'aspect-[160/67]' : 'aspect-video'}`}
+              className={`relative block w-full bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10 focus-visible:outline-2 focus-visible:outline-offset-4 ${isBrownEyes ? 'aspect-[160/67]' : 'aspect-video'}`}
               onClick={onOpenFeaturedProject}
             >
               <img
-                src={featuredProject.stillUrl}
+                src={stills[stillIndex]}
                 alt=""
-                fetchPriority="high"
+                fetchPriority={stillIndex === 0 ? 'high' : 'auto'}
+                decoding={stillIndex === 0 ? 'sync' : 'async'}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                className="w-full h-full object-cover object-center"
               />
               <span className="absolute inset-0 border border-white/10 pointer-events-none"></span>
               <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-mono-spec bg-black/80 px-3 py-2 border border-white/20 font-medium">
@@ -60,9 +73,31 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
               </span>
             </button>
 
-            {/* Clean minimalist caption */}
-            <div className="flex items-center justify-end text-[11px] tracking-wider uppercase text-[#888888] font-mono-spec">
-              <span>AVAILABLE FOR FREELANCE WORK</span>
+            <div className="flex items-center justify-between gap-3 font-mono-spec text-[10px] uppercase tracking-[0.14em] text-[#555555]">
+              {stills.length > 1 && (
+                <div
+                  role="group"
+                  aria-label="Featured project stills"
+                  className="flex items-center gap-2"
+                  onKeyDown={(event) => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    stepStill(event.key === 'ArrowLeft' ? -1 : 1);
+                  }}
+                >
+                  <button type="button" aria-label="Previous still" onClick={() => stepStill(-1)} className="grid size-11 place-items-center border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F9F7] focus-visible:outline-2 focus-visible:outline-offset-2">
+                    <ChevronLeft size={16} aria-hidden="true" />
+                  </button>
+                  <span aria-live="polite" aria-atomic="true" className="min-w-[4.5ch] text-center tabular-nums">
+                    <span className="sr-only">Still </span>{formattedIndex} / {formattedTotal}
+                  </span>
+                  <button type="button" aria-label="Next still" onClick={() => stepStill(1)} className="grid size-11 place-items-center border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F9F7] focus-visible:outline-2 focus-visible:outline-offset-2">
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+              <span className="ml-auto text-right">Available for freelance work</span>
             </div>
           </div>
 
