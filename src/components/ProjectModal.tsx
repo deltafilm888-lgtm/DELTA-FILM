@@ -194,7 +194,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   <div className="text-[10px] uppercase tracking-widest text-[#888888] mb-1 font-mono-spec">
                     {project.category}
                   </div>
-                  <h2 className="font-project-title text-[22px] sm:text-[26px] font-medium tracking-tight text-white leading-tight mb-2">
+                  <h2 className="font-project-title text-[22px] sm:text-[26px] font-bold tracking-tight text-white leading-tight mb-2">
                     {project.title}
                   </h2>
                   <p className="text-[13px] text-neutral-300">
@@ -217,7 +217,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </p>
                   <a
                     href={editEnquiryLinks(project.title).email}
-                    className="inline-flex min-h-11 items-center text-sm font-medium text-white underline underline-offset-4 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-4"
+                    className="inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     Request a similar edit
                   </a>

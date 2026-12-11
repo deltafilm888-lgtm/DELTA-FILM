@@ -30,7 +30,7 @@ export const Contact: React.FC = () => {
         
         {/* Typographic Statement */}
         <div className="pb-8 sm:pb-14 border-b border-[#1A1A1A]">
-          <h2 className="text-[38px] sm:text-[68px] lg:text-[96px] font-light tracking-tighter text-[#1A1A1A] leading-[0.92] uppercase select-none">
+          <h2 className="font-editorial text-[38px] sm:text-[68px] lg:text-[96px] tracking-tight text-[#1A1A1A] leading-[0.92] uppercase select-none">
             LET’S MAKE <br className="hidden sm:inline" />
             SOMETHING.
           </h2>
@@ -51,7 +51,7 @@ export const Contact: React.FC = () => {
                   </span>
                   <a
                     href={`mailto:${email}`}
-                    className="text-[22px] sm:text-[32px] font-medium text-[#1A1A1A] hover:text-[#888888] transition-colors tracking-tight font-sans"
+                    className="text-[22px] sm:text-[32px] font-bold text-[#1A1A1A] hover:text-[#888888] transition-colors tracking-tight font-sans"
                   >
                     {email}
                   </a>
@@ -78,7 +78,7 @@ export const Contact: React.FC = () => {
                     href={`https://wa.me/${cleanPhoneDigits}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[20px] sm:text-[28px] font-medium text-[#1A1A1A] hover:text-[#888888] transition-colors tracking-tight font-sans"
+                    className="text-[20px] sm:text-[28px] font-bold text-[#1A1A1A] hover:text-[#888888] transition-colors tracking-tight font-sans"
                   >
                     {phone}
                   </a>
@@ -101,7 +101,7 @@ export const Contact: React.FC = () => {
           {/* Studio Brand Stamp */}
           <div className="lg:col-span-4 flex flex-col justify-end border-t lg:border-t-0 lg:border-l border-[#1A1A1A]/10 lg:pl-10 pt-6 lg:pt-0">
             <div id="lut-pack" className="mb-8 scroll-mt-24">
-              <h3 className="text-base font-medium text-[#1A1A1A]">DaVinci Resolve LUT pack</h3>
+              <h3 className="text-base font-bold text-[#1A1A1A]">DaVinci Resolve LUT pack</h3>
               <p className="mt-1 text-sm text-[#555555]">$10 at launch.</p>
               <a
                 href="mailto:hello@delta-film.com?subject=DELTA%20LUT%20pack%20launch&amp;body=Hi%20Artem%2C%20please%20email%20me%20when%20the%20%2410%20Resolve%20LUT%20pack%20launches."

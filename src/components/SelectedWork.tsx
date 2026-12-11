@@ -23,7 +23,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 mb-8 sm:mb-12 border-b border-[#1A1A1A] gap-4">
           <div className="flex items-baseline gap-4">
-            <h2 className="text-[11px] sm:text-[13px] uppercase tracking-[0.2em] font-bold text-[#1A1A1A]">
+            <h2 className="section-label text-[#1A1A1A]">
               SELECTED WORKS
             </h2>
           </div>

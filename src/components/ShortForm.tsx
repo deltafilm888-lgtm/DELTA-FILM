@@ -42,7 +42,7 @@ export function ShortForm() {
         }}
         className="group mx-auto max-w-[1720px] px-4 sm:px-8"
       >
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[11px] font-bold tracking-[0.2em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[13px] [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 section-label focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
           Short Form
           <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
         </summary>
@@ -51,8 +51,17 @@ export function ShortForm() {
             id={isStudy ? 'ai-animation' : undefined}
             className="mx-auto grid max-w-[450px] grid-cols-[minmax(108px,0.8fr)_minmax(0,1.2fr)] items-center justify-items-start gap-4 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8"
           >
-            <div className="relative w-full max-w-[140px] justify-self-center rounded-[1.35rem] border border-[#383838] bg-[#202020] px-[4px] py-[7px] shadow-[0_6px_18px_#0002] before:pointer-events-none before:absolute before:left-1/2 before:top-[3px] before:h-px before:w-4 before:-translate-x-1/2 before:rounded-full before:bg-white/35">
-              <div className="relative aspect-[9/16] overflow-hidden rounded-[1rem] bg-[#1A1A1A]">
+            <div className="relative isolate w-full max-w-[140px] justify-self-center rounded-[1.35rem] border border-[#4b4842] bg-[linear-gradient(145deg,#666159_0%,#34312d_28%,#171715_65%,#4b453e_100%)] px-[4px] py-[7px] shadow-[0_8px_21px_#0002,0_2px_5px_#0003]">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-[1px] -z-10 rounded-[1.25rem] bg-[#070708] shadow-[inset_0_0_0_1px_#262522]">
+                <span className="absolute -left-[3px] top-[17%] h-[8px] w-[2px] rounded-l-sm bg-[#4b4842]" />
+                <span className="absolute -left-[3px] top-[24%] h-[13px] w-[2px] rounded-l-sm bg-[#4b4842]" />
+                <span className="absolute -left-[3px] top-[32%] h-[13px] w-[2px] rounded-l-sm bg-[#4b4842]" />
+                <span className="absolute -right-[3px] top-[28%] h-[19px] w-[2px] rounded-r-sm bg-[#4b4842]" />
+              </div>
+              <div className="relative aspect-[9/16] overflow-hidden rounded-[1rem] bg-[#070708]">
+                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[5px] z-10 h-[8px] w-[29%] max-w-[34px] -translate-x-1/2 rounded-full bg-[#020203] shadow-[0_1px_2px_#0006]">
+                  <span className="absolute right-[3px] top-1/2 size-[3px] -translate-y-1/2 rounded-full bg-[#242639] shadow-[inset_0_0_0_1px_#11121f]" />
+                </div>
                 {playbackFailed ? (
                   <a
                     href={reel.video}
@@ -85,13 +94,13 @@ export function ShortForm() {
             <div>
               <div aria-live="polite" aria-atomic="true">
                 <h2 className="font-project-title text-xl font-bold leading-tight tracking-tight sm:text-2xl">{reel.title}</h2>
-                {!isStudy && <p className="mt-1 text-[13px] font-semibold">12M total views</p>}
+                {!isStudy && <p className="mt-1 text-[13px] font-bold">12M total views</p>}
                 <p className="mt-1.5 text-[13px] leading-snug text-[#555555]">{reel.caption}</p>
                 <a
                   href={reel.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium underline decoration-[#91918d] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="mt-2 inline-flex items-center gap-1 text-[13px] underline decoration-[#91918d] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {reel.linkLabel}
                   <ArrowDownRight size={12} aria-hidden="true" />
@@ -101,7 +110,7 @@ export function ShortForm() {
                 type="button"
                 onClick={switchReel}
                 aria-controls="short-form-reel"
-                className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full text-[11px] font-semibold text-[#555555] hover:text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full text-[11px] font-bold text-[#555555] hover:text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 <span className="grid size-7 place-items-center rounded-full border border-[#1A1A1A]/25" aria-hidden="true">
                   {isStudy ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}

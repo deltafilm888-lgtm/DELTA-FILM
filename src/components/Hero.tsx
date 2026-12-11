@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
     <section className="relative w-full border-b border-[#1A1A1A] bg-[#F9F9F7] overflow-hidden">
       {/* Centered Large Bold Title Section */}
       <div id="book-an-edit" className="scroll-mt-20 max-w-[1720px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10 text-center border-b border-[#1A1A1A]/10">
-        <h1 className="text-[clamp(2rem,6.1vw,6rem)] text-balance font-medium lining-nums tracking-tight uppercase text-[#1A1A1A] leading-[0.95]">
+        <h1 className="font-editorial text-[clamp(2.6rem,7.2vw,7rem)] text-balance lining-nums tracking-[-0.012em] uppercase text-[#1A1A1A] leading-[0.95]">
           <span className="sr-only">Artem Sambura — DELTA FILM: </span>
           Directing, Editing, VFX, 3D
         </h1>
@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                 className="w-full h-full object-cover object-center"
               />
               <span className="absolute inset-0 border border-white/10 pointer-events-none"></span>
-              <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-mono-spec bg-black/80 px-3 py-2 border border-white/20 font-medium">
+              <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-mono-spec bg-black/80 px-3 py-2 border border-white/20 font-bold">
                 Featured Work · {featuredProject.title}
               </span>
               <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-[#F9F9F7] text-[#1A1A1A] text-[9px] uppercase tracking-widest px-3 py-1.5 font-bold">
