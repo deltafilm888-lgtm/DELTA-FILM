@@ -23,7 +23,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F9F7] text-[#1A1A1A] flex flex-col selection:bg-[#1A1A1A] selection:text-[#F9F9F7]">
+    <div id="top" className="min-h-screen bg-[#F9F9F7] text-[#1A1A1A] flex flex-col selection:bg-[#1A1A1A] selection:text-[#F9F9F7]">
       {/* 35mm Subtle Ambient Film Grain */}
       <div className="fixed inset-0 pointer-events-none film-grain opacity-25 z-30"></div>
 
