@@ -2,7 +2,7 @@ import { Project, PressMention } from '../types';
 import sberbankAdImg from '../assets/images/sberbank_ad_final_1787727855659.jpg';
 import sberbankNeonCardImg from '../assets/images/sberbank-neon-card-campaign.png';
 import forbesNilettoImg from '../assets/images/forbes.jpg';
-import zippoKarieGlazaImg from '../assets/images/zippo-karie-glaza.jpg';
+import zippoBrownEyesLakeImg from '../assets/images/zippo-brown-eyes-lake.webp';
 import zippoDobermanImg from '../assets/images/zippo-doberman.jpg';
 
 export const PROJECTS: Project[] = [
@@ -15,8 +15,8 @@ export const PROJECTS: Project[] = [
     category: 'MUSIC',
     year: '2019',
     youtubeId: 'ydKsxTYYnCE',
-    stillUrl: zippoKarieGlazaImg,
-    stills: [zippoKarieGlazaImg],
+    stillUrl: zippoBrownEyesLakeImg,
+    stills: [zippoBrownEyesLakeImg],
     highlightBadge: 'CINEMATIC',
     synopsis: 'Cinematic music video for ZippO, shot on ARRI Alexa Mini LF with anamorphic lenses.',
     specs: {

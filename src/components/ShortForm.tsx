@@ -32,7 +32,7 @@ export function ShortForm() {
             <article className={cardClass}>
               <div>
                 <h2 className={titleClass}>DND Active</h2>
-                <p className="mt-2 text-sm font-semibold">1M views in 17 hours</p>
+                <p className="mt-2 text-sm font-semibold">12M total views</p>
                 <p className="mt-1 text-sm leading-snug text-[#555555]">
                   Viral reel for activewear brand DND Active, styled as a retro TV infomercial.
                 </p>

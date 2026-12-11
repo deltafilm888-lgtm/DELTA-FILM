@@ -149,11 +149,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </div>
 
                 {/* Main Selected Still */}
-                <div className="relative aspect-video w-full bg-black border border-white/10 overflow-hidden">
+                <div className={`relative w-full bg-black border border-white/10 overflow-hidden ${project.id === 'zippo-karie-glaza' ? 'aspect-[160/67]' : 'aspect-video'}`}>
                   <img
                     src={galleryImages[selectedImgIndex]}
                     alt={`${project.title} still ${selectedImgIndex + 1}`}
-                    className={`w-full h-full object-cover ${project.id === 'zippo-karie-glaza' ? 'scale-[1.36]' : ''}`}
+                    className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />
                 </div>

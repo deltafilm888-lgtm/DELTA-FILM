@@ -41,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
             <button
               type="button"
               aria-label={`View featured project: ${featuredProject.title}`}
-              className="relative block w-full aspect-video bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className={`relative block w-full bg-black group overflow-hidden cursor-pointer border border-[#1A1A1A]/10 focus-visible:outline-2 focus-visible:outline-offset-4 ${featuredProject.id === 'zippo-karie-glaza' ? 'aspect-[160/67]' : 'aspect-video'}`}
               onClick={onOpenFeaturedProject}
             >
               <img
@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
                 alt=""
                 fetchPriority="high"
                 referrerPolicy="no-referrer"
-                className={`w-full h-full object-cover object-center transition-transform duration-700 ease-out ${featuredProject.id === 'zippo-karie-glaza' ? 'scale-[1.36] group-hover:scale-[1.4]' : 'group-hover:scale-[1.02]'}`}
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <span className="absolute inset-0 border border-white/10 pointer-events-none"></span>
               <span className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 text-white text-left select-none text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-mono-spec bg-black/80 px-3 py-2 border border-white/20 font-medium">
