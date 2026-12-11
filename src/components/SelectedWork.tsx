@@ -49,7 +49,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
 
         {/* Aligned 2-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-9 sm:gap-y-12">
-          {filteredProjects.map((project, idx) => {
+          {filteredProjects.map((project) => {
             const responsiveStill = heroStillSources[project.stillUrl];
             return (
               <div
@@ -80,7 +80,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onSelectPr
 
                   {/* Top-left Index Slate */}
                   <div className="absolute top-3 left-3 section-label text-white bg-black/75 px-2 py-0.5 border border-white/10 flex items-center gap-1.5">
-                    <span>{String(idx + 1).padStart(2, '0')} / {project.category}</span>
+                    <span>{project.category}</span>
                   </div>
 
                   {/* Subtle Viewfinder Play on hover */}
