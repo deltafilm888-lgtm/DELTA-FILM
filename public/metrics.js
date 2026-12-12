@@ -12,6 +12,7 @@
   const initial = document.body.dataset.filmSlug;
   let current = isSlug(initial) ? initial : '';
   let running = false, initialized = false, editButton = null, route = null;
+  let choiceNow = preference();
   const watched = new WeakSet();
   // Preserve the original reporting ID without changing the public URL.
   function filmID() {
@@ -109,21 +110,13 @@
   notice.hidden = true;
   notice.tabIndex = -1;
   notice.setAttribute('aria-label', 'Analytics preferences');
-  notice.innerHTML = '<p>Allow Google Analytics cookies to measure visits, plays and contact clicks? <a href="/privacy.html">Details</a></p>' +
-    '<div><button type="button" data-choice="decline">Decline</button><button type="button" data-choice="allow">Allow</button></div>';
+  notice.innerHTML = '<p>Vercel counts page views without cookies. Allow Google Analytics cookies for project views, plays and contact clicks? <a href="/privacy.html">Details</a></p>' +
+    '<div><button type="button" data-choice="decline">Decline all</button><button type="button" data-choice="allow">Allow</button></div>';
 
-  function placeNotice() {
-    // A native modal makes the rest of the page inert. Keep choices inside
-    // that modal while open, in normal flow below the media and controls.
-    const dialog = current && document.querySelector('dialog#player[open]');
-    const parent = dialog || document.body;
-    if (notice.parentNode !== parent) parent.appendChild(notice);
-    notice.dataset.settings = String(Boolean(editButton));
-    notice.dataset.inline = String(Boolean(current) && !editButton);
-  }
+  // Only show these controls when the visitor asks for them in the footer.
   function panel(show) {
     notice.hidden = !show;
-    if (show) placeNotice();
+    if (show && !notice.parentNode) document.body.appendChild(notice);
     for (const button of document.querySelectorAll('[data-cookies]')) {
       button.setAttribute('aria-controls',notice.id);
       button.setAttribute('aria-expanded',String(show));
@@ -132,12 +125,15 @@
   function sync() {
     const choice = preference();
     editButton = null;
-    panel(!choice);
+    choiceNow = choice;
+    panel(false);
+    window.dispatchEvent?.(new Event('df-preferences'));
     if (choice === 'allow') start();
     else stop();
   }
   function save(choice) {
     if (choice !== 'allow' && choice !== 'decline') return;
+    choiceNow = choice;
     try {
       localStorage.setItem(key, JSON.stringify({choice, until:Date.now()+lifetime}));
     } catch {
@@ -146,6 +142,7 @@
     panel(false);
     editButton?.focus({preventScroll:true});
     editButton = null;
+    window.dispatchEvent?.(new Event('df-preferences'));
     if (choice === 'allow') start();
     else stop();
   }
@@ -154,7 +151,7 @@
     if ((slug !== '' && !isSlug(slug)) || slug === current) return;
     current = slug;
     editButton = null;
-    if (!notice.hidden) placeNotice();
+    if (!notice.hidden) panel(false);
     if (!running) return;
     route = page(route);
     window.gtag('set',route);
@@ -172,9 +169,14 @@
     const target = event.target.closest('a,button');
     if (!target) return;
     if (target.hasAttribute('data-cookies')) {
+      if (!notice.hidden) {
+        panel(false);
+        editButton = null;
+        return;
+      }
       editButton = target;
       panel(true);
-      notice.focus({preventScroll:true});
+      notice.focus();
       return;
     }
     if (notice.contains(target) && target.dataset.choice) {
@@ -204,6 +206,9 @@
   },true);
   window.addEventListener('storage', event => { if (event.key === key || event.key === null) sync(); });
   window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
-  window.dfMetrics = Object.freeze({view,copy});
+  // Respect opt-outs, including choices made on earlier versions of the site.
+  const canCount = () => location.origin === origin && choiceNow !== 'decline' &&
+    !window.navigator?.globalPrivacyControl && window.navigator?.doNotTrack !== '1';
+  window.dfMetrics = Object.freeze({view,copy,canCount});
   sync();
 })();

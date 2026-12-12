@@ -287,7 +287,7 @@ function opening() {
  </section>`;
 }
 
-const preferences = `<div class="preferences"><a class="link" href="/privacy.html">Privacy</a><button data-cookies>Cookie settings</button></div>`;
+const preferences = `<div class="preferences"><a class="link" href="/privacy.html">Privacy</a><button data-cookies>Analytics settings</button></div>`;
 
 export function page() {
   return `<div id="top"></div>${arcTop()}<main>${opening()}${arcBreakdown()}${arcIndex()}</main>${arcFooter()}${preferences}

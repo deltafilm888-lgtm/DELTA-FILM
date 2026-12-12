@@ -32,7 +32,7 @@
   <meta name="twitter:image:alt" content="{{alt}}">
   <script type="application/ld+json">{{schema}}</script>
   <link rel="stylesheet" href="{{css}}">
-  <link rel="stylesheet" href="/metrics.css">
+  <link rel="stylesheet" href="/metrics.css?v=2">
   <script>(()=>{const nav = performance.getEntriesByType('navigation')[0]?.type;
     const oldLink = new URLSearchParams(location.search).get('v')==='7';
     const fromWorks = location.hash==='#work' && (oldLink || nav==='reload');
@@ -45,7 +45,7 @@
         history.scrollRestoration=saved;
       }),{once:true});
     }})()</script>
-  <script defer src="/metrics.js"></script>
+  <script defer src="/metrics.js?v=2"></script>
   <script type="module" src="{{js}}"></script>
 </head>
 <body class="arc dark v1 premiere-edit" data-film-slug="{{slug}}">

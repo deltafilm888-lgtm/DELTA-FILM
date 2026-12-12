@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import './styles.css';
 import { byId, contact, asset, featured, films, projects, television, heroLabel, icon, mediaMarkup, projectInner } from './render.js';
 
@@ -233,6 +234,27 @@ function runPremiere(){
    toggleMotion.addEventListener('change',()=>{if(noMotion())drive?.pause()});
  }
 }
+
+// Count only public portfolio URLs. Keep query strings, fragments and form
+// contents out of aggregate reports. Recheck consent on every navigation.
+let counting = false;
+function startPageCounts() {
+  if (counting || !window.dfMetrics?.canCount?.()) return;
+  counting = true;
+  const paths = new Set(['/', ...projects.map(p=>p.path)]);
+  inject({
+    mode:'production',
+    beforeSend(event) {
+      if (!window.dfMetrics.canCount() || event.type !== 'pageview') return null;
+      const url = new URL(event.url, location.origin);
+      if (url.origin !== location.origin || !paths.has(url.pathname)) return null;
+      return {...event, url:url.origin + url.pathname};
+    }
+  });
+}
+
+startPageCounts();
+window.addEventListener('df-preferences', startPageCounts);
 
 const player=$('#player');
 const direct = projects.find(p=>p.slug===document.body.dataset.filmSlug);

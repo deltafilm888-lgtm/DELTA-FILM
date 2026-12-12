@@ -76,24 +76,28 @@ function simulate({slug='',choice,origin=host,restricted=false,cookiesBlocked=fa
 }
 
 const pre=simulate();
-assert(!pre.notice.hidden); assert.equal(pre.notice.parentNode,pre.document.body);
-assert.equal(pre.settings.attrs['aria-expanded'],'true');
+assert(pre.notice.hidden); assert.equal(pre.notice.parentNode,undefined);
+assert(pre.window.dfMetrics.canCount());
+assert.equal(pre.settings.attrs['aria-expanded'],'false');
 assert.match(pre.notice.innerHTML,/href="\/privacy.html"/);
 assert.match(pre.notice.innerHTML,/Decline.*Allow/);
 assert.equal(pre.window.dataLayer,undefined); assert.equal(pre.scripts.length,0);
 pre.copy('email');pre.link('mailto:hello@delta-film.com?body=private-text',pre.header);
 pre.modal(true);pre.visit('dnd-active');pre.play(pre.movie(pre.player));
-assert.equal(pre.notice.parentNode,pre.player);
+assert(pre.notice.hidden);
 assert.equal(pre.window.dataLayer,undefined);
 pre.modal(false);pre.visit('');
+assert(pre.notice.hidden);
+pre.click(pre.settings);
+assert(!pre.notice.hidden);
 assert.equal(pre.notice.parentNode,pre.document.body);
 pre.choose('decline');
-assert(pre.notice.hidden);assert.equal(pre.settings.attrs['aria-expanded'],'false');
+assert(pre.notice.hidden);assert.equal(pre.settings.attrs['aria-expanded'],'false');assert.equal(pre.window.dfMetrics.canCount(),false);
 assert.equal(pre.scripts.length,0);assert.equal(JSON.parse(pre.local.get(key)).choice,'decline');
 assert.equal(pre.cookies.length,4);assert(pre.cookies.every(s=>s.startsWith('_ga=')||s.startsWith('_ga_')));
 pre.click(pre.settings);assert(!pre.notice.hidden && pre.notice.focused);
 pre.choose('allow');assert(pre.settings.focused && pre.notice.hidden);
-assert.equal(pre.scripts.length,1);
+assert.equal(pre.scripts.length,1);assert(pre.window.dfMetrics.canCount());
 assert.equal(pre.scripts[0].src,'https://www.googletagmanager.com/gtm.js?id='+tag);
 assert.equal(pre.scripts[0].referrerPolicy,'origin');
 assert.equal(pre.commands().filter(c=>c[0]==='js').length,1);
@@ -118,6 +122,11 @@ console.log('PASS consent, no queued interactions, settings, 180-day expiry, ad 
 
 const direct=simulate({choice:'allow',slug:'dnd-active'});
 assert.equal(direct.scripts.length,1);assert(direct.notice.hidden);
+const fresh=simulate({slug:'lyubimka'});
+assert(fresh.notice.hidden);assert.equal(fresh.scripts.length,0);
+fresh.window.navigator={globalPrivacyControl:true};assert(!fresh.window.dfMetrics.canCount());
+fresh.window.navigator={doNotTrack:'1'};assert(!fresh.window.dfMetrics.canCount());
+assert(!simulate({choice:'decline'}).window.dfMetrics.canCount());
 assert.equal(direct.events('page_view').length,0);
 assert.equal(direct.events('project_view').length,1);
 assert.equal(direct.events('project_view')[0].film_slug,'dnd-active');

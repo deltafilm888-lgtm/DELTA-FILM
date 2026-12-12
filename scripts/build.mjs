@@ -31,6 +31,8 @@ const site = {
   inLanguage:'en', publisher:ref('organization')
 };
 
+// For first-party cuts without a time-zoned source timestamp, use the first
+// public DELTA FILM upload (production readiness in UTC), never the build time.
 function linkedData(p) {
   const url=origin+p.path;
   const graph=[site,person,organization];
