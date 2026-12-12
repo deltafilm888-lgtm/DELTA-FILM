@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { StudioMark } from './StudioMark';
@@ -24,6 +25,7 @@ export function Footer() {
     try {
       await navigator.clipboard.writeText(contact.value);
       setCopied(contact.id);
+      track('contact_copy',{contact_channel:contact.id === 'email' ? 'email' : 'whatsapp',cta_location:'footer'});
       setFeedback(contact.confirmation);
       resetTimer.current = window.setTimeout(() => setCopied(null), 2000);
     } catch {
@@ -43,6 +45,7 @@ export function Footer() {
               <div className="flex items-center justify-between gap-2 sm:gap-4">
                 <a
                   href={contact.href}
+                  onClick={()=>track('contact_click',{contact_channel:contact.id === 'email' ? 'email' : 'whatsapp',cta_location:'footer'})}
                   target={contact.id === 'phone' ? '_blank' : undefined}
                   rel={contact.id === 'phone' ? 'noopener noreferrer' : undefined}
                   className={contactValueClass}
@@ -66,6 +69,7 @@ export function Footer() {
             <div className="flex items-center justify-between gap-2 sm:gap-4">
               <a
                 href={instagramUrl}
+                onClick={()=>track('instagram_click',{cta_location:'footer'})}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={contactValueClass}
@@ -74,6 +78,7 @@ export function Footer() {
               </a>
               <a
                 href={instagramUrl}
+                onClick={()=>track('instagram_click',{cta_location:'footer'})}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DELTA FILM on Instagram"

@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import React, { useEffect, useState } from 'react';
 import { Project } from '../types';
 import { editEnquiryLinks } from '../data/editEnquiries';
@@ -28,6 +29,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, projects]);
+
+  useEffect(() => {
+    if (project) track('project_view', {film_slug:project.id});
+  }, [project?.id]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -217,6 +222,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </p>
                   <a
                     href={editEnquiryLinks(project.title).email}
+                    onClick={()=>track('contact_click',{contact_channel:'email',cta_location:'project',film_slug:project.id})}
                     className="inline-flex min-h-11 items-center type-body text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     Request a similar edit

@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { editEnquiryLinks } from '../data/editEnquiries';
@@ -109,10 +110,10 @@ export const Hero: React.FC<HeroProps> = ({ featuredProject, onOpenFeaturedProje
           MUSIC VIDEOS · COMMERCIALS · ENTERTAINMENT
         </p>
         <div className="mt-6 lg:mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <a href={enquiry.email} className="inline-flex min-h-11 items-center justify-center border border-[#1A1A1A] bg-[#1A1A1A] px-5 py-3 section-label text-[#F9F9F7] hover:bg-transparent hover:text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-4">
+          <a href={enquiry.email} onClick={()=>track('contact_click',{contact_channel:'email',cta_location:'hero'})} className="inline-flex min-h-11 items-center justify-center border border-[#1A1A1A] bg-[#1A1A1A] px-5 py-3 section-label text-[#F9F9F7] hover:bg-transparent hover:text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-4">
             Get an edit quote
           </a>
-          <a href={enquiry.whatsapp} className="inline-flex min-h-11 items-center px-2 section-label type-muted hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4" aria-label="Request an edit quote on WhatsApp">
+          <a href={enquiry.whatsapp} onClick={()=>track('contact_click',{contact_channel:'whatsapp',cta_location:'hero'})} className="inline-flex min-h-11 items-center px-2 section-label type-muted hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4" aria-label="Request an edit quote on WhatsApp">
             WhatsApp
           </a>
         </div>

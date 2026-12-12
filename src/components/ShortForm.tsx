@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -85,6 +86,11 @@ export function ShortForm() {
                     controls
                     playsInline
                     preload="none"
+                    onPlaying={e=>{
+                      if(e.currentTarget.dataset.played) return;
+                      e.currentTarget.dataset.played='true';
+                      track('video_start',{film_slug:isStudy ? 'ai-animation' : 'dnd-active'});
+                    }}
                     onError={() => setPlaybackFailed(true)}
                     className="block size-full object-contain"
                   />
@@ -99,6 +105,7 @@ export function ShortForm() {
                 <p className="mt-2 type-body type-muted">{reel.caption}</p>
                 <a
                   href={reel.link}
+                  onClick={()=>{if(!isStudy) track('instagram_click',{cta_location:'short_form'})}}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="-ml-2 mt-2 inline-flex min-h-8 items-center gap-1 rounded-md px-2 type-body type-muted hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4"

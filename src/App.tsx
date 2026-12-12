@@ -1,3 +1,4 @@
+import { AnalyticsPreferences } from './components/AnalyticsPreferences';
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -51,6 +52,7 @@ export default function App() {
 
       {/* 5. FOOTER */}
       <Footer />
+      <AnalyticsPreferences />
 
       {/* LIGHTWEIGHT MODAL VIEWER */}
       <ProjectModal
