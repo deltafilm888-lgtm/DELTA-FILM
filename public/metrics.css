@@ -1,0 +1,38 @@
+/* The homepage film controls sit along the bottom edge. Keep the question
+   just below the navigation, with equal choices and no reflow of the hero. */
+#df-consent[hidden]{display:none!important}
+#df-consent{
+  box-sizing:border-box;position:absolute;z-index:13;
+  top:calc(var(--head,72px) + .5rem);left:var(--g,4vw);
+  width:min(40rem,calc(100% - 2 * var(--g,4vw)));
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  color:#f4f3eb;background:#131715f7;border:1px solid #f4f3eb3d;
+  padding:.72rem .85rem .72rem 1rem;
+  font:550 .875rem/1.42 Manrope,Arial,sans-serif;letter-spacing:-.012em;
+  max-height:calc(100dvh - var(--head,72px) - 1rem);overflow:auto;outline:none;
+}
+#df-consent p{margin:0;max-width:51ch;text-wrap:pretty}
+#df-consent a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+#df-consent>div{display:grid;grid-template-columns:1fr 1fr;gap:.48rem;flex-shrink:0}
+#df-consent button{
+  border:1px solid #f4f3eb87;color:inherit;background:transparent;
+  cursor:pointer;border-radius:100px;min-height:44px;min-width:5.45rem;
+  font:inherit;letter-spacing:inherit;font-weight:700;padding:.42rem .8rem
+}
+#df-consent button:hover{background:#f4f3eb1c}
+#df-consent :is(button,a):focus-visible,[data-cookies]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#df-consent[data-settings=true]{position:fixed}
+#df-consent[data-inline=true]{
+  position:relative;inset:auto;z-index:auto;margin:1rem auto;
+  max-height:none;padding-bottom:max(.72rem,env(safe-area-inset-bottom))
+}
+body.nav-open #df-consent{visibility:hidden}
+[data-cookies]{cursor:pointer}
+[data-cookies]:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:660px){
+  #df-consent{flex-direction:column;gap:.65rem;align-items:stretch;padding:.75rem .9rem}
+  #df-consent p{max-width:none}
+}
+@media(max-height:470px) and (min-width:540px){
+  #df-consent{flex-direction:row;align-items:center;gap:.65rem;padding:.5rem .75rem}
+}
