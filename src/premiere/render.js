@@ -143,7 +143,7 @@ function copy(which) {
 }
 function television(lower) {
   const uid=lower?'spot':'player', start=51;
-  return `<div class="compare television" style="--seam:${start}%;--split:0.51">
+  return `<div class="compare television" style="--seam:${start}%">
     <svg class="base" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cyclist on the original green screen">
       <defs>
         <linearGradient id="wall-${uid}" x2="0" y2="1">
@@ -169,8 +169,8 @@ function television(lower) {
         </g>
       </g>
     </svg>
-    <img class="master" alt="Final composite of the cyclist on a pink television" src="${asset('final')}" decoding="async" ${lower?'fetchpriority="low"':'fetchpriority="high"'}>
-    <span class="seam"><span class="knob"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M9 4 3 10 9 16M23 4 29 10 23 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/></svg></span></span>
+    <img class="master" draggable="false" alt="Final composite of the cyclist on a pink television" src="${asset('final')}" decoding="async">
+    <span class="seam"></span><span class="knob"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M9 4 3 10 9 16M23 4 29 10 23 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/></svg></span>
     <span class="compare-label l">Final</span><span class="compare-label r">Green screen</span>
     <input type="range" value="${start}" min="0" max="100" step="1" aria-label="Compare the final ad with the green screen take" aria-valuetext="51% final, 49% green screen">
   </div>`;

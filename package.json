@@ -8,8 +8,8 @@
     "build": "node scripts/build.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "node --check scripts/build.mjs && node --check src/premiere/render.js && node --check src/premiere/client.js && node --check public/metrics.js && tsc --noEmit",
-    "test": "node scripts/test-metrics.cjs"
+    "lint": "node --check scripts/build.mjs && node --check src/premiere/render.js && node --check src/premiere/client.js && node --check src/premiere/compare.js && node --check public/metrics.js && tsc --noEmit",
+    "test": "node scripts/test-metrics.cjs && node --test scripts/slider-test.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,3 +1,4 @@
+import { wireCompare } from './compare.js';
 import { inject } from '@vercel/analytics';
 import './styles.css';
 import { byId, contact, asset, featured, films, projects, television, heroLabel, icon, mediaMarkup, projectInner } from './render.js';
@@ -6,67 +7,32 @@ const $ = (q, root=document) => root.querySelector(q);
 const $$ = (q, root=document) => [...root.querySelectorAll(q)];
 const noMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-function wireCompare(root){
-  const slider=$('input',root);
-  const left=$('.compare-label.l',root),right=$('.compare-label.r',root);
-  function setPosition(value) {
-    const width=root.clientWidth||640, small=root.closest('#player');
-    root.style.setProperty('--seam',value+'%');
-    root.style.setProperty('--split',value/100);
-    left.hidden=value*width/100<(small?65:85);
-    right.hidden=(100-value)*width/100<(small?118:145);
-  }
-  slider.oninput=()=>{
-    const value=Number(slider.value);
-    setPosition(value);
-    slider.setAttribute('aria-valuetext',value+'% final, '+(100-value)+'% green screen');
-  };
-  slider.oninput();
-  if(!root.closest('#player')&&'ResizeObserver' in window)
-    new ResizeObserver(()=>setPosition(Number(slider.value))).observe(root);
-  return setPosition;
-}
-
-function cueBreakdown(root) {
-  const setPosition=wireCompare(root);
-  if(noMotion() || !('IntersectionObserver' in window))return;
-  const slider=$('input',root);
-  let touched=false, frame;
-  const stop=()=>{
-    touched=true; observer.disconnect();
-    cancelAnimationFrame(frame);setPosition(Number(slider.value));
-  };
-  const observer=new IntersectionObserver(entries=>{
-    if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5)||touched)return;
-    observer.disconnect();
-    $('.master',root).decode().then(()=>{
-      if(touched||noMotion())return;
-      const from=Number(slider.value);
-      let start;
-      function sweep(time){
-        start??=time;
-        const progress=Math.min((time-start)/1350,1);
-        const mix=progress<.4?progress/.4:(1-progress)/.6;
-        setPosition(from+18*(.5-.5*Math.cos(Math.PI*mix)));
-        if(progress<1)frame=requestAnimationFrame(sweep);
-      }
-      frame=requestAnimationFrame(sweep);
-    }).catch(()=>{});
-  },{threshold:[.5]});
-  for(const event of ['pointerdown','keydown','input','focus'])slider.addEventListener(event,stop,{once:true});
-  observer.observe(root);
+// Safari doesn't normally expose connection speed. A slow transfer of our
+// own non-cached fonts/poster is another signal; ignore server latency.
+function slowConnection() {
+  const link = navigator.connection;
+  if (link?.saveData || /2g|3g/.test(link?.effectiveType || '') ||
+      (link?.downlink > 0 && link.downlink < 3)) return true;
+  return performance.getEntriesByType('resource').some(entry => {
+    const ms = entry.responseEnd - entry.responseStart;
+    return entry.name.startsWith(location.origin + '/') && entry.transferSize > 0 &&
+      entry.encodedBodySize >= 40000 && ms > 300 && entry.encodedBodySize * 8 / ms < 2600;
+  });
 }
 
 function runPremiere(){
  const zone=$('.full-shot'), holder=$('.cinema-under'), label=$('.serif-set'), pause=$('.pause'), entire=$('.entire');
  const toggleMotion=matchMedia('(prefers-reduced-motion: reduce)');
  const portrait=matchMedia('(max-aspect-ratio: 9/10)');
+ const compact = matchMedia('(max-width: 820px), (pointer: coarse)');
+ const mobile = () => portrait.matches || compact.matches;
+ let limited = slowConnection();
  const picks=$$('[data-pick]');
  let manual=noMotion()||!!navigator.connection?.saveData, current=0, active=null, wipe=null;
  const clipFor=i=>portrait.matches?films[i].phone:films[i].wide;
  const slides=new Map();
  const visible=()=>!document.hidden&&!$('#player')?.open&&zone.getBoundingClientRect().bottom>90;
- const allowWarm=()=>!manual&&!noMotion()&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||'')&&visible();
+ const allowWarm=()=>!manual&&!noMotion()&&!limited&&visible();
 
 
  // Reuse the server-rendered responsive poster while the first clip buffers.
@@ -95,6 +61,18 @@ function runPremiere(){
    slides.set(i,slide);
    return slide;
  }
+ function buffered(v) {
+   return v?.buffered.length && v.buffered.start(0)<.1 && v.buffered.end(0)>=v.duration-.12;
+ }
+ function discardPartial(slide) {
+   const v=slide.video;
+   if(!v || slide===active || buffered(v))return;
+   slide.video=null;
+   v.pause();
+   v.removeAttribute('src');
+   v.load();
+   v.remove();
+ }
  function prepare(slide){
    if(slide.video)return slide.video;
    const v=document.createElement('video');
@@ -102,8 +80,13 @@ function runPremiere(){
    v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.disablePictureInPicture=true;
    v.preload='auto';
    v.className=slide.poster.className;
+   // Mobile loads the selected clip first. Fetch at most one neighbour,
+   // only after the visible video has completely buffered on a fast link.
+   v.addEventListener('progress',()=>{
+     if (slide===active && !v.paused && mobile() && buffered(v)) warm();
+   });
    v.addEventListener('playing',()=>{
-     if(slide!==active){v.pause();return}
+     if(slide!==active || slide.video!==v){v.pause();return}
      v.classList.add('lit');
      warm();
    });
@@ -113,12 +96,17 @@ function runPremiere(){
      if(slide===active){manual=true;run()}
    },{once:true});
    slide.layer.append(v);
-   v.src='/assets/'+slide.clip+'.mp4';
+   const lite=portrait.matches && limited;
+   v.src='/assets/'+slide.clip+(lite?'-lite':'')+'.mp4';
    v.load();
    return v;
  }
  function warm(){
    if(!allowWarm())return;
+   if(mobile()){
+     if(buffered(active.video))prepare(slideFor((current+1)%films.length));
+     return;
+   }
    for(let step=1;step<films.length;step++)prepare(slideFor((current+step)%films.length));
  }
  function run(){
@@ -160,6 +148,7 @@ function runPremiere(){
    old?.layer.classList.remove('current');
    current=i;
    active=slideFor(i);
+   if(mobile() || limited)slides.forEach(discardPartial);
    const {layer}=active;
    layer.classList.add('current');
    active.poster.fetchPriority='high';
@@ -180,11 +169,14 @@ function runPremiere(){
  // Stills are available even on devices which defer media buffering.
  if(!navigator.connection?.saveData)films.forEach((_,i)=>slideFor(i));
  picks.forEach((button,i)=>{
-   const hint=()=>{if(i!==current&&allowWarm())prepare(slideFor(i))};
+   const hint=()=>{if(!mobile()&&i!==current&&allowWarm())prepare(slideFor(i))};
    button.addEventListener('pointerenter',hint);
    button.addEventListener('focus',hint);
  });
- zone.addEventListener('pointerdown',warm,{passive:true});
+ navigator.connection?.addEventListener?.('change',()=>{
+   limited=slowConnection();
+   if(limited)slides.forEach(discardPartial);
+ });
  const step=dir=>present((current+dir+featured.length)%featured.length,dir);
  pause.onclick=()=>{manual=!manual;run()};
  picks.forEach((b,i)=>b.onclick=()=>{if(i!==current)present(i,i-current)});
@@ -311,6 +303,7 @@ player.addEventListener('error',e=>{
 },true);
 
 function setupPortfolio() {
+  wireCompare($('.story .compare'), { cue:true });
   runPremiere();
   player.addEventListener('close',()=>{
     if(player.open) return;
@@ -330,7 +323,6 @@ function setupPortfolio() {
   });
   player.addEventListener('click',e=>{if(e.target===player)player.close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('.mobile-nav').hidden)toggleMenu(false)});
-  cueBreakdown($('.story .compare'));
   if( ['#breakdown','#work','#contact'].includes(location.hash)) {
     const target=$(location.hash);
     const fragment=location.hash;
